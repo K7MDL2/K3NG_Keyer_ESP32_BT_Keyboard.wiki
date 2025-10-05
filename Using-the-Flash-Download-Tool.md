@@ -1,4 +1,4 @@
-EDITING NOTE:  This was written for ESP32-S3, I am modifying it for ESP32-WROOM-32 using in this project.  There may be some details that need updating.
+EDITING NOTE:  Substitute K3NG_Keyer.bin for BT-Keyboard-CW-Keyer in the images shown.
 
 If you are not into software development, do not fear!
 
@@ -30,7 +30,7 @@ The main application interface will now open.  The filename boxes will initially
 
 3. Configure the Bootloader file: Click the 3 dots on the 1st line to navigate to your firmware folder and select the bootloader.bin file then enter the offset (the right column) number noted in the Readme file. These could change with board model.
 
-4. Configure the Application file: Click the 3 dots on the 2nd line to navigate to your firmware folder and select the BT-Keyboard-CW-Keyer.bin file then enter the offset number noted in the Readme file.  The name in the firmware folder and associated Readme may be different than what I showed above.
+4. Configure the Application file: Click the 3 dots on the 2nd line to navigate to your firmware folder and select the K3NG-Keyer.bin file then enter the offset number noted in the Readme file.  The name in the firmware folder and associated Readme may be different than what I showed above.
 
 5. Configure the Partition Table CSV file: Click the 3 dots on the 3rd line to navigate to your firmware folder and select the partition-table.bin file then enter the offset number noted in the Readme file.  The name in the firmware folder and associated Readme may be different than mine above. 
 
