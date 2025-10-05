@@ -16,7 +16,7 @@ There is a readme file with the filenames and offset numbers to enter into the t
 
 Below are Flash Download Tool screen shots from my system.   
 
-2. Unzip the flash tool and run flash_download_tool_3.9.5.exe (or newer version possibly).   It will raise a small dialog box with 3 choices.
+2. Unzip the flash tool and run flash_download_tool_3.9.9.R2.exe (or newer version possibly).   It will raise a small dialog box with 3 choices.
 
 <img width="221" height="213" alt="image" src="https://github.com/user-attachments/assets/8e8d0f5d-7f44-4564-a328-bd8a8e436861" />
 
