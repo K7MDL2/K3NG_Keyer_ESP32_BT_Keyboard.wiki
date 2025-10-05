@@ -10,7 +10,7 @@ bt-keyboard-cw-keyer.bin
 partition-table.bin
 
 In this example I am using the folder 
-D:\Documents\GitHub\BT-Keyboard-CW-Keyer\precompiled_images>
+D:\Documents\GitHub\K3NG_Keyer_ESP32_BT_Keyboard\precompiled_images>
 
 I get this directory listing showing my bin files (the firmware of interest)
 
@@ -31,7 +31,7 @@ I get this response on COM9:
 Run these 3 commands (substituting your COM port number) to upload your firmware:
 
     esptool -p COM9 write-flash 0x1000 bootloader.bin
-    esptool -p COM9 write-flash 0x20000 bt-keyboard-cw-keyer.bin
+    esptool -p COM9 write-flash 0x20000 K3NG_Keyer.bin
     esptool -p COM9 write-flash 0x9000 partition-table.bin
 
 The offset numbers starting with 0x are found in the "Flash_Tool_Readme.txt" file.
