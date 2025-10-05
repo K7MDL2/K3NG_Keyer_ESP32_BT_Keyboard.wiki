@@ -1,4 +1,4 @@
-One way to upload precompiled firmware is to use the Flash Download Tool documented on another Wiki page located here https://github.com/K7MDL2/BT-Keyboard-CW-Keyer/wiki/Using-the-Flash-Download-Tool.   Use the steps to locate and download the precompiled firmware image files.
+One way to upload precompiled firmware is to use the Flash Download Tool documented on another Wiki page located here https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki/Using-the-Flash-Download-Tool.   Use the steps to locate and download the precompiled firmware image files.
 
 esptool is an alternate method that may be useful if the Flash Download Tool does not work for you.  Documentation on it is [esptool](https://docs.espressif.com/projects/esptool/en/latest/esp32/installation.html)
 
