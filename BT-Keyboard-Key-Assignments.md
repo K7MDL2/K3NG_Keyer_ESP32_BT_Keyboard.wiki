@@ -1,0 +1,53 @@
+For the most part I am using the PS2_Keyboard function assignments by default.
+
+The K380 and Rii i8+ do not have all the keys a fullsize keyboard has.  
+
+For the keyboard list below,
+
+The Rii is missing SCROLL-LOCK, INSERT
+
+The K380 is missing HOME, END, PgUP, PgDN, SCROLL-LOCK
+
+Prosign related features are not enabled now.
+
+Over time I will likely tweak a few keys to suit our local user group feedback.   One I am looking to add immediately is the ability to stop sending a memory that is playing using the ESC key.  Also pause memory play with the TAB.
+
+    CTRL-A           Iambic A
+    CTRL-B           Iambic B
+    CTRL-C           Single Paddle
+    CTRL-D           Ultimatic                            (if OPTION_NO_ULTIMATIC not set - enabled)
+    CTRL-E           Set Serial Number
+    CTRL-G           Bug
+    CTRL-H           Toggle Hell Mode On/Off              (requires FEATURE_HELL - not enabled)
+    CTRL-I           TX enable / disable
+    CTRL-M           Set Farnsworth Speed (0 = disabled)  (requires FEATURE_FARNSWORTH - enabled)
+    CTRL-N           Paddle Reverse
+    CTRL-O           Toggle Sidetone On/Off  
+    CTRL-S           CMOS Superkeyer Timing On/Off 
+    CTRL-T           Tune
+    CTRL-U           Manual PTT Toggle
+    CTRL-W           Set WPM
+    CTRL-F1          Switch to TX #1
+    CTRL-F2          Switch to TX #2
+    CTRL-F3          Switch to TX #3
+    CTRL-F4          Switch to TX #4
+    CTRL-F5          Switch to TX #5
+    CTRL-F6          Switch to TX #6
+    END              Send serial number no increment
+    ESC              Stop sending and clear buffer
+    F1, F2, F3..     Play memory 1, 2, 3...
+    DOWN ARROW       Decrease WPM
+    HOME             Reset timing settings
+    INSERT           Send serial number and increment
+    LEFT ARROW       Decrease Dah to Dit Ratio
+    PGDN             Decrease Sidetone Frequency
+    PGUP             Increase Sidetone Frequency
+    RIGHT ARROW      Increase Dah to Dit Ratio
+    SCROLL LOCK      Prosign Next Two Characters (not enabled, no BT key exists on K380 or i8+ keyboards)
+    SHIFT-BACKSPACE  Decrement serial number
+    SHIFT-F1, F2...  Program Memory 1, 2...
+    ALT-F1, F2...    Repeat Memory 1, 2...
+    TAB              Pause Sending Immediately
+    UP ARROW         Increase WPM    
+
+
