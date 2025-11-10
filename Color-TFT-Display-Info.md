@@ -1,4 +1,8 @@
-I have a color TFT display running.  It is a 1.9" st778 based color TFT with 320x170 pixels.  
+I have 2 color TFT displays running.  One is a 1.9" ST7789 based color TFT with 320x170 pixels.  The other is a 240x320 capacitive touchscreen, also ST7789 based.  It has fewer available IO pins but is easy to mount. I want to add touch buttons to it.
+
+See this Wiki page for what I purchased: https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki/CPU-Module
+
+### 1.9" 170x320 TFT
 
 It is bright and sharp and can get more information on then a standard text 2 or 4 line display.  It has better brightness and contrast as well in a smaller space.
 
@@ -133,5 +137,15 @@ KConfig file presenting the config options in esp-idf menuconfig UI.  That is wh
         CONFIG_I2CDEV_TIMEOUT=1000
         # CONFIG_I2CDEV_NOLOCK is not set
         # end of I2C Device Library
+
+
+### 3.2" TFT Touchscreen
+
+This is a DIYMalls.  Has 4 corner mounting holes.  Some connectors on the back for i2c and limited IO pins.  It has a Li Battery connection for power and charging which can be handy.
+
+<img width="381" height="549" alt="image" src="https://github.com/user-attachments/assets/fd83ff37-bd2b-428b-ad9b-b60f35a49405" />
+
+<img width="967" height="543" alt="image" src="https://github.com/user-attachments/assets/c55048d0-592c-42d8-a64e-fcddf98a2383" />
+
 
 
