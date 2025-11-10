@@ -33,8 +33,7 @@ This one has an onboard 1.9" ST7789 based TFT display, 170x320.  Very bright, sh
 
 https://www.amazon.com/ESP32-Development-1-9-inch-LCD/dp/B0D6QXC813
 
-<img width="1500" height="1032" alt="image" src="https://github.com/user-attachments/assets/2f5bf09f-8d6c-4403-86fe-1751e86e7965" />
-
+<img width="575" height="388" alt="image" src="https://github.com/user-attachments/assets/a7f09238-a828-4f02-85a2-5920c11fdf7a" />
 
 **********************************
 
