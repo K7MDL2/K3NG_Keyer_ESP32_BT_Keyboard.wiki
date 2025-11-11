@@ -8,3 +8,5 @@ Currently you will see 3 program .bin files, for the 3 types I currently support
     K3NG_Keyer_TEXT_I2C_4x20_LCD.bin
 
 Load these and he associated partition-table and bootloader bin files per the instructions on other Wiki pages here.
+https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki/Using-the-Flash-Download-Tool
+https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki/Flash-Firmware-Using-the-esptool-Utility
