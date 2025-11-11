@@ -2,7 +2,7 @@
 
 To compile for one (or none) of the supported LCD displays, uncomment the appropriate model type in keyer_features_and_options_esp32_dev.h.
 
-As of Nov 10, 2025 this is copy of the relevant settings for FYI.   You simply uncomment the chosen display model. The rest of the code uses your selection to enable correct the feature and supply a name to append to the compiled binary files.   I will likely change this to generic names in folders named after the model later.  That way the instructions for the firmware download tools remain more generic.
+You simply uncomment the chosen display model. The rest of the code uses your selection to enable correct the feature and forms the subfolder name under precompiled_images to keep each model's files separate. 
 
     // These are for build automation.  Precompiled files will be renamed for each display type at each build.
     #define TEXT_I2C_4x20_LCD      1
@@ -31,17 +31,24 @@ _____________________________________________
 
 ### Find and Use the bin files
 
-As of Nov 10, 2025 I have automated creation of compiled program files for each Display model supported.  The Display Model is appended to the program name (K3NG_Keyer) to form a unique name.
+Once you have compiled with a chosen display (if any), your IDE should upload to your target CPU for you.  If you want to find the compiled .bin files, or want to flash them manually, find the files per below.
 
-Currently you will see 3 program .bin files, for the 3 types I currently support.  They are self explanatory.  I am assuming the bootloader and partition table are the same for each, at least until they are not.  When that happens I will figure out how to copy and rename them also.  Maybe switch to unique folder names, allowing the same generic .bin file names.  TBD.
+As of Nov 10, 2025 I have automated creation of compiled program files for each display model supported.  The display model name forms the subfolder name where that model's bin files are collected.
 
-    /precompiled_images/
-    K3NG_Keyer_TFT_3_2_DIYMALLS_LCD.bin
-    K3NG_Keyer_TFT_1_9_IDEASPARK_LCD.bin
-    K3NG_Keyer_TEXT_I2C_4x20_LCD.bin
+Currently you will see 3 subfolders for the 3 display types I currently support.  Their names are self-explanatory.
+
+    /precompiled_images/TFT_3_2_DIYMALLS_LCD
+    /precompiled_images/TFT_1_9_IDEASPARK_LCD
+    /precompiled_images/TEXT_I2C_4x20_LCD
+
+Inside each subfolder you will find 3 bin files, they are the same 3 filenames in each folder.
+
+    K3NG_Keyer.bin
     bootloader.bin
     partition-table.bin
 
-Load these and he associated partition-table and bootloader bin files per the instructions on other Wiki pages here.
+Load these and the associated partition-table and bootloader bin files per the instructions on other Wiki pages here.
+
 https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki/Using-the-Flash-Download-Tool
+
 https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki/Flash-Firmware-Using-the-esptool-Utility
