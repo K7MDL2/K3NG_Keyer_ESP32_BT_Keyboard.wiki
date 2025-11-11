@@ -9,3 +9,5 @@ https://github.com/k3ng/k3ng_cw_keyer  main page and code
 https://github.com/k3ng/k3ng_cw_keyer/wiki  Wiki extensive pages
 
 Remember my version is based on an early 2022 fork.  I hope to merge the changes into the current code.  See the READ.ME page here for more info.
+
+To select for one of the supported displays see this Wiki page: 
