@@ -10,4 +10,4 @@ https://github.com/k3ng/k3ng_cw_keyer/wiki  Wiki extensive pages
 
 Remember my version is based on an early 2022 fork.  I hope to merge the changes into the current code.  See the READ.ME page here for more info.
 
-To select for one of the supported displays see this Wiki page: 
+To select for one of the supported displays see this Wiki page: https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki/Select-Display-Type-for-Build
