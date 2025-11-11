@@ -1,20 +1,24 @@
-One way to upload precompiled firmware is to use the Flash Download Tool documented on another Wiki page located here https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki/Using-the-Flash-Download-Tool.   Use the steps to locate and download the precompiled firmware image files.
+One way to upload precompiled firmware is to use the Flash Download Tool documented on another Wiki page located here https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki/Using-the-Flash-Download-Tool.   
+
+Use the steps to locate and download the precompiled firmware image files.
 
 esptool is an alternate method that may be useful if the Flash Download Tool does not work for you.  Documentation on it is [esptool](https://docs.espressif.com/projects/esptool/en/latest/esp32/installation.html)
 
 You will need Python installed if it is not already, Python is linked in the first paragraph in the install text.
 
-On your local computer, change directories to where you downloaded the binary image files.  These are what we need.
-bootloader.bin
-bt-keyboard-cw-keyer.bin
-partition-table.bin
+In this example, I cloned the repository to my D:\Documents\GitHub folder.  You may have chosen to just download the 3 needed files from the repository web page.
 
-In this example I am using the folder 
-D:\Documents\GitHub\K3NG_Keyer_ESP32_BT_Keyboard\precompiled_images>
+In the case a cloned GitHUb repository, the compiled files of interest are located in K3NG_Keyer_ESP32_BT_Keyboard\precompiled_images folder.  There you will find the file Flash_Tool_Readme.txt and several subfolders, each with a Display Model Name.  Choose the folder that matches your display model.
 
-I get this directory listing showing my bin files (the firmware of interest)
+Here I am using the folder TEXT_I2C_4x20_LCD for the old school 4 line display connected vi an I2C bus.
+    
+    D:\Documents\GitHub\K3NG_Keyer_ESP32_BT_Keyboard\precompiled_images/TEXT_I2C_4x20_LCD>
 
-<img width="612" height="241" alt="image" src="https://github.com/user-attachments/assets/a21b1fe2-30fa-481c-8b2d-4c31e7c0e1a7" />
+I get this directory listing showing my bin files (the firmware of interest).  The file names wil lbe the same in each folder, only the folder name will be different.
+    
+    bootloader.bin
+    K3NG_Keyer.bin
+    partition-table.bin
 
 Determine what COM port your CPU is on by looking at Device Manager Ports section. In my computer it is COM9 as seen in the screenshot below.  You can unplug and plug back in your CPU and watch which port comes and goes to help identify your CPU COM port used.
 
