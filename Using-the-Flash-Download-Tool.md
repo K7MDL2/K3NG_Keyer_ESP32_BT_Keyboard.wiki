@@ -10,7 +10,7 @@ Using the tool is pretty simple for our needs.  In the repository I have firmwar
 
 Assuming you have compatible hardware, lets flash the firmware onto it.
 
-1. Download the folder file containing the precompiled firmware files for your hardware. The folder name is self-describing, I will refer to these as the firmware folder.  The filenames within each firmware folder are normally identical.  The firmware folders are located here:  https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/tree/main/precompiled_images
+1. Download the folder file containing the precompiled firmware files for your hardware. The folder name is self-describing, I will refer to these as the firmware folder.  The filenames within each firmware folder are normally identical.  The firmware folders are located here:  https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/tree/main/precompiled_images.  There will be several subfolders, one for each display model supported.
 
 There is a readme file with the filenames and offset numbers to enter into the tool for 3 files that get downloaded to the CPU. The above application image shows the 3 files.  
 
