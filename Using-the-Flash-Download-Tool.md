@@ -26,7 +26,7 @@ Below are Flash Download Tool screen shots from my system.
 
 The main application interface will now open.  The filename boxes will initially be blank. Here I have entered the filenames described in steps below along with memory location data called offsets.
 
-<img width="744" height="693" alt="image" src="https://github.com/user-attachments/assets/abf4033e-3172-4965-a925-65ee350719fa" />
+<img width="841" height="693" alt="image" src="https://github.com/user-attachments/assets/9c4fc45a-60f4-4fb7-8a6c-59917c3d6a1a" />
 
 3. Configure the Bootloader file: Click the 3 dots on the 1st line to navigate to your firmware folder and select the bootloader.bin file then enter the offset (the right column) number noted in the Readme file. These could change with board model.
 
@@ -44,10 +44,10 @@ The main application interface will now open.  The filename boxes will initially
 
 10. A green progress bar updates until it is done in about 60 seconds.
 
-<img width="744" height="693" alt="image" src="https://github.com/user-attachments/assets/2df6ca9b-249b-4bfc-b260-743f56d32694" />
+<img width="841" height="693" alt="image" src="https://github.com/user-attachments/assets/2c66570e-c9da-421e-92f4-efd1f4926aed" />
 
 11. The IDLE status eventually turns to a CYAN colored "FINISH".  Hit stop to return to IDLE status.
 
-<img width="744" height="693" alt="image" src="https://github.com/user-attachments/assets/bbbc3e3c-55d6-4f1f-8826-1ae0f2246805" />
+<img width="841" height="693" alt="image" src="https://github.com/user-attachments/assets/19ce5f46-fa79-49fc-96b0-1936000afbaf" />
 
 12. Open a terminal program such as HyperTerm or puTTY on the same com port used for flashing the CPU.  Set baud to 115200.  You should see debug and status text from the CPU.
