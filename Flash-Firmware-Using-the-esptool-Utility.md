@@ -1,3 +1,9 @@
+Update Nov 17, 2025: The flash offset numbers have changed.  The Flash_Tool_Readme.txt has been updated.  New 
+    
+    bootloader.bin      0x1000
+    K3NG_Keyer.bin      0x10000
+    partition-table.bin 0x800
+
 One way to upload precompiled firmware is to use the Flash Download Tool documented on another Wiki page located here https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki/Using-the-Flash-Download-Tool.   
 
 Use the steps to locate and download the precompiled firmware image files.
