@@ -1,4 +1,11 @@
-EDITING NOTE:  Substitute K3NG_Keyer.bin for BT-Keyboard-CW-Keyer in the images shown.
+> [!NOTE]
+>As of Nov 17, 2025, the precompiled .bin files have new offset numbers to use when flashing. Flash_Tool_Readme.txt has been updated.
+>
+>Use the numbers below:
+    
+    bootloader.bin      0x1000
+    K3NG_Keyer.bin      0x10000
+    partition-table.bin 0x800
 
 If you are not into software development, do not fear!
 
@@ -50,4 +57,4 @@ The main application interface will now open.  The filename boxes will initially
 
 <img width="841" height="693" alt="image" src="https://github.com/user-attachments/assets/19ce5f46-fa79-49fc-96b0-1936000afbaf" />
 
-12. Open a terminal program such as HyperTerm or puTTY on the same com port used for flashing the CPU.  Set baud to 115200.  You should see debug and status text from the CPU.
+12. Open a terminal program such as HyperTerm or puTTY on the same com port used for flashing the CPU.  Set baud to 115200.  You should see debug and status text from the CPU.  IF using ESP-IDF in Visual Studio, you can open the Monitor there.  Can also use the Serial Monitor in Arduino IDE.
