@@ -1,4 +1,7 @@
-Update Nov 17, 2025: The flash offset numbers have changed.  The Flash_Tool_Readme.txt has been updated.  New 
+> [!NOTE]
+>As of Nov 17, 2025, the precompiled .bin files have new offset numbers to use when flashing. Flash_Tool_Readme.txt has been updated.
+>
+>Use the numbers below:
     
     bootloader.bin      0x1000
     K3NG_Keyer.bin      0x10000
