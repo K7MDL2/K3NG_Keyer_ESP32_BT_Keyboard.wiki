@@ -1,6 +1,8 @@
 ### Select Display Model to Compile with
 
-To compile for one (or none) of the supported LCD displays, uncomment the appropriate model type in keyer_features_and_options_esp32_dev.h.
+To compile for one (or none) of the supported LCD displays, uncomment the appropriate model type in 
+
+    keyer_features_and_options_esp32_dev.h.
 
 You simply uncomment the chosen display model. The rest of the code uses your selection to enable correct the feature and forms the subfolder name under precompiled_images to keep each model's files separate. 
 
