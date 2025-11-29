@@ -1,15 +1,15 @@
-Updated: Nov 2, 2025 
+Updated: Nov 29, 2025 
 
 I have tested with 5 CPU modules, 4 with onboard TFT graphics displays.  They are described below.   The M5Stack Core2 display is not working yet.
 
 In keyer_features_and_options_esp32_dev.h file you choose the display to match.  I also support the legacy 4x20 "text" LCD display using the PCF8574 I2C port expander.
 
-//#define DISPLAY_TYPE NO_DISPLAY  // for headless usage
-//#define DISPLAY_TYPE TEXT_I2C_4x20_LCD
-//#define DISPLAY_TYPE TFT_1_9_IDEASPARK_LCD   // 170x320
-#define DISPLAY_TYPE TFT_3_2_DIYMALLS_LCD  // 240x320
-//#define DISPLAY_TYPE M5STACK_CORE2_LCD  // not working yet
-//#define DISPLAY_TYPE TFT_HOSYOND_320x480_LCD  // 320x480 
+    //#define DISPLAY_TYPE NO_DISPLAY  // for headless usage
+    //#define DISPLAY_TYPE TEXT_I2C_4x20_LCD
+    //#define DISPLAY_TYPE TFT_1_9_IDEASPARK_LCD   // 170x320
+    #define DISPLAY_TYPE TFT_3_2_DIYMALLS_LCD  // 240x320
+    //#define DISPLAY_TYPE M5STACK_CORE2_LCD  // not working yet
+    //#define DISPLAY_TYPE TFT_HOSYOND_320x480_LCD  // 320x480 
 
 
 **********************************
@@ -43,6 +43,7 @@ https://www.amazon.com/dp/B0CLGDHS16
 
 This is a 3.5" display with resistive touchscreen from Hosyond.  It has a few more IO pins then the 3.2".  At 320x480 px, it can run a scaled-up status bar and more characters per line in the CW scrolling area.
 
+https://www.amazon.com/Hosyond-320x480-Dual-core-Display-Arduino/dp/B0D93MBWC2
 
 <img width="1126" height="1083" alt="image" src="https://github.com/user-attachments/assets/a124e209-00c6-4a60-bcba-1a72d27c739b" />
 
