@@ -1,18 +1,15 @@
 Updated: Nov 2, 2025 
 
-I have tested with 3 CPU modules, 2 with onboard TFT graphics displays.  They are described below.   
-
-
-
+I have tested with 5 CPU modules, 4 with onboard TFT graphics displays.  They are described below.   The M5Stack Core2 display is not working yet.
 
 In keyer_features_and_options_esp32_dev.h file you choose the display to match.  I also support the legacy 4x20 "text" LCD display using the PCF8574 I2C port expander.
 
-    //#define FEATURE_LCD_LIQUIDCRYSTAL_I2C   // for K7MDL version on ESP32-WROOM32 using esp-idf, tested on pins 21/22 i2c pins and a 4x20 display
-    // *** In Arduino IDE, for these 2 TFT displays, you must edit libraries TFT_eSPI/User_Setup_Select.h to point to the matching User_Setup.h located in main/TFT_e_SPI_Custom_Config 
-    // For now it is automatically selected, until the TFT_eSPI library is ever updated overwriting the changes in teh USer_Setup_Seleect.h file.
-    #define FEATURE_IDEASPARK_LCD             // K7MDL version on ESP32-WROOM with onboard 1.9" 320x170 color LCD graphics display, uses SPI bus
-    //#define FEATURE_TFT7789_3_2inch_240x320_LCD   // K7MDL version on ESP32-WROOM with onboard 3.2" DIYMalls ST7789 240x320 color LCD graphics display, uses SPI bus
-
+//#define DISPLAY_TYPE NO_DISPLAY  // for headless usage
+//#define DISPLAY_TYPE TEXT_I2C_4x20_LCD
+//#define DISPLAY_TYPE TFT_1_9_IDEASPARK_LCD   // 170x320
+#define DISPLAY_TYPE TFT_3_2_DIYMALLS_LCD  // 240x320
+//#define DISPLAY_TYPE M5STACK_CORE2_LCD  // not working yet
+//#define DISPLAY_TYPE TFT_HOSYOND_320x480_LCD  // 320x480 
 
 
 **********************************
@@ -43,4 +40,9 @@ https://www.amazon.com/dp/B0CLGDHS16
 
 <img width="980" height="655" alt="image" src="https://github.com/user-attachments/assets/3129fb19-bd0a-45e2-b737-a465e10a6b1b" />
 
+
+This is a 3.5" display with resistive touchscreen from Hosyond.  It has a few more IO pins then the 3.2".  At 320x480 px, it can run a scaled-up status bar and more characters per line in the CW scrolling area.
+
+
+<img width="1126" height="1083" alt="image" src="https://github.com/user-attachments/assets/a124e209-00c6-4a60-bcba-1a72d27c739b" />
 
