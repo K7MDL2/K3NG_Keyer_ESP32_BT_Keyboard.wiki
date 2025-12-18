@@ -7,7 +7,9 @@ More info about each on this Wiki page https://github.com/K7MDL2/K3NG_Keyer_ESP3
 
 Because the larger displays have limited IO pins, a port expansion board is required.  I have FEATURE_MCP23017_EXPANDER to shift the paddle and straight key pins to the expander Port A pins 0-2.  The other pins will be mostly outputs.  The speaker connector is used for the buzzer.
 
-FEATURE_TOUCH_DISPLAY draws buttons under the CW text scroll area and pops up windows on the larger touch displays.  Below is the 3.2" TFT with Touch buttons enabled.  Pressing button 1 pops up a blue window overlaying the CW text area for future menu, data entry, and info purposes.
+FEATURE_TOUCH_DISPLAY draws buttons under the CW text scroll area and pops up windows on the larger touch displays.  
+
+Below is the 3.2" TFT with Touch buttons enabled.  Pressing button 1 pops up a blue window overlaying the CW text area for future menu, data entry, and info purposes.  To the left is an I2C connected 16 port expander (MCP23017).  CW paddles are on pins PA0 and PA1. Straight key is on pin PA2.
 
 <img width="1137" height="562" alt="image" src="https://github.com/user-attachments/assets/56edd2a0-9e8e-417b-a653-11c4d5234b7c" />
 
