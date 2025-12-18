@@ -3,20 +3,20 @@ I have these color TFT displays running.
 2. 3.2" 240x320 capacitive touchscreen, also ST7789 based.  It has fewer available IO pins but is easy to mount. Has room for touch buttons. 
 3. 3.5" 320x480 resistive touchscreen, ST7796. A few more IO ports.  With the higher res, get more char per line and a larger status bar.
 
+More info about each on this Wiki page https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki/CPU-Module
+
 Because the larger displays have limited IO pins, a port expansion board is required.  I have FEATURE_MCP23017_EXPANDER to shift the paddle and straight key pins to the expander Port A pins 0-2.  The other pins will be mostly outputs.  The speaker connector is used for the buzzer.
 
 FEATURE_TOUCH_DISPLAY draws buttons under the CW text scroll area and pops up windows on the larger touch displays.
 
-See this Wiki page for what I purchased: https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki/CPU-Module
-
 In the file keyer_features_and_options_esp32_dev.h you can select which display you like.  The old school 4x20 with i2c, or one of the TFT displays.
 
-//#define DISPLAY_TYPE NO_DISPLAY
-//#define DISPLAY_TYPE TEXT_I2C_4x20_LCD
-//#define DISPLAY_TYPE TFT_1_9_IDEASPARK_LCD   // 170x320
-#define DISPLAY_TYPE TFT_3_2_DIYMALLS_LCD  // 240x320
-//#define DISPLAY_TYPE M5STACK_CORE2_LCD
-//#define DISPLAY_TYPE TFT_HOSYOND_320x480_LCD  // 320x480 
+    //#define DISPLAY_TYPE NO_DISPLAY
+    //#define DISPLAY_TYPE TEXT_I2C_4x20_LCD
+    //#define DISPLAY_TYPE TFT_1_9_IDEASPARK_LCD   // 170x320
+    #define DISPLAY_TYPE TFT_3_2_DIYMALLS_LCD  // 240x320
+    //#define DISPLAY_TYPE M5STACK_CORE2_LCD
+    //#define DISPLAY_TYPE TFT_HOSYOND_320x480_LCD  // 320x480 
 
 ### 1.9" 170x320 TFT
 
