@@ -11,7 +11,8 @@ FEATURE_TOUCH_DISPLAY draws buttons under the CW text scroll area and pops up wi
 
 Below is the 3.2" TFT with Touch buttons enabled.  Pressing button 1 pops up a blue window overlaying the CW text area for future menu, data entry, and info purposes.  To the left is an I2C connected 16 port expander (MCP23017).  CW paddles are on pins PA0 and PA1. Straight key is on pin PA2.
 
-<img width="1137" height="562" alt="image" src="https://github.com/user-attachments/assets/56edd2a0-9e8e-417b-a653-11c4d5234b7c" />
+![20251218_140554](https://github.com/user-attachments/assets/d479149d-1c90-4bd2-a0f3-65c7fef7690f)
+
 
 In the file keyer_features_and_options_esp32_dev.h you can select which display you like.  The old school 4x20 with i2c, or one of the TFT displays.
 
