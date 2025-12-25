@@ -7,6 +7,12 @@
 
 ____________________________________________
 
+Dec 24, 2025 - More dev on Touch buttons.  Tapping any button pops up a blue text window with text wrap enabled.  Tap the text box to clear the window.  Added a repeat mechanism - tap the same key and the window stays up with new text.  Future features planned include vertical scroll and item select.  For now, each tap of the 'MEM' button cycles through the 10 memories displaying their contents.  Tap window to exit. Plan is to enable displayed memory to be sent, and last memory selected should be remembered.  
+
+I have started with 2 rows of 4 assignable buttons.  The row is changed by tapping the F'x' key, where x is the current row number.  Likely have more rows.   Need to decide what the roles to assign to each button will be.  The main idea is to do the most used actions that a keyboard cannot do, or to make this useful in the field without a keyboard or terminal.  The BT keyboard will still be useful for some config changes, but hopefully most normal field use won't require a keyboard.
+
+Raised WPM max limit to 50WPM.  The port expander version won't reach this accurately, but local GPIO should.  More testing and some optimization where possible to come.
+
 Dec 17, 2025 - The Paddle and Straight Key IO pins used on the MCP23017 Port Expander, and now also the local GPIO pins, are using interrupts for better performance.  The main program simply looks at a state variable set by the interrupts eliminating IO polling time.  Raised the max WPM rate to 42WPM. The local IO pins can do better than 50WPM.  More testing to come on the max for each configuration. 
             
 Nov 28, 2025 - Enabled touch on 5 buttons on lower unused part of the 3.2" display.  This capacitive touch screen is an ESP32-2432S032C-I clone using a GT911 touch controller. The TFT_eSPI library looks for a SPI touch controller which is used for resistive display versions such as the 3.5" which I have a build for here. It needed to be initialized as I2C bus #1 despite it using pins 21 and 22 because the touch library is using pins 33 and 32 and using I2C bus #0.  When Button #1 is pressed, a blue popup window is presented over the CW text scroll area with some test text in it.  After a few seconds, it goes away and the CW text is redrawn.  This window mechanism will be used for future features like help, menus, grid and callsign input, viewing memory contents, activating memories without a keyboard, etc.  Some of these are what a physical button can do if enabled today in the code, now can be touch.   
