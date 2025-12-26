@@ -13,9 +13,15 @@ Dec 26, 2025 - Assigned the first 4 buttons.  They will move around as more butt
  - WPM UP (W-U) to Button #3
  - WPM Down (W-D) to Button #4
 
+For buttons that toggle state like MEM and M1-R, the button colors invert while active until canceled.  M1-R is seen below.  The button background is actually solid white, not a light blue hatch.
+
+<img width="876" height="581" alt="image" src="https://github.com/user-attachments/assets/b7e8af49-dc91-474f-858e-2c8e905325bf" />
+
 Buttons can add keyboard equivalent keystroke values to the bt_keyboard() queue (check_bt_keyboard() calls check_ps2_keyboard()).  Pressing the Text Window area cancels popup windows and CW memory sending using 'ESC' in the PS2 keyboard's keystroke queue. This makes it easy to duplicate most any single-key keyboard commands.  Vertical scrolling with item select is in the near future.
 
 Dec 24, 2025 - More dev on Touch buttons.  Tapping any button pops up a blue text window with text wrap enabled.  Tap the text box to clear the window.  Added a repeat mechanism - tap the same key and the window stays up with new text.  Future features planned include vertical scroll and item select.  For now, each tap of the 'MEM' button cycles through the 10 memories displaying their contents.  Tap window to exit. Plan is to enable displayed memory to be sent, and last memory selected should be remembered.  
+
+<img width="827" height="539" alt="image" src="https://github.com/user-attachments/assets/03424ddb-dbbe-47bb-a422-b91aca759cc7" />
 
 I have started with 2 rows of 4 assignable buttons.  The row is changed by tapping the F'x' key, where x is the current row number.  Likely have more rows.   Need to decide what the roles to assign to each button will be.  The main idea is to do the most used actions that a keyboard cannot do, or to make this useful in the field without a keyboard or terminal.  The BT keyboard will still be useful for some config changes, but hopefully most normal field use won't require a keyboard.
 
