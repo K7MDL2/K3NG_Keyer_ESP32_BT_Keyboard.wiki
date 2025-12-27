@@ -7,17 +7,20 @@
 
 ____________________________________________
 
-Dec 26, 2025 - Assigned the first 4 buttons.  They will move around as more buttons are built. The ones with the highest estimated usage will land on the 1st and 2nd rows.
+Dec 26, 2025 - Assigned the first 5 buttons.  They will move around as more buttons are built. The ones with the highest estimated usage will land on the 1st and 2nd rows.
  - M1 repeat (M1-R, keyboard ALT-F1) to Button #1
  - List Memories (MEM) to Button #2 per below
  - WPM UP (W-U) to Button #3
  - WPM Down (W-D) to Button #4
+ - Pause/Resume (WAIT/RES in label
 
-For buttons that toggle state like MEM and M1-R, the button colors invert while active until canceled.  M1-R is seen below.  The button background is actually solid white, not a light blue hatch.
+For buttons that toggle state like MEM. WAIT, and M1-R, the button colors invert while active until canceled.  M1-R is seen below.  The button background is actually solid white, not a light blue hatch.
 
 <img width="876" height="581" alt="image" src="https://github.com/user-attachments/assets/b7e8af49-dc91-474f-858e-2c8e905325bf" />
 
 Buttons can add keyboard equivalent keystroke values to the bt_keyboard() queue (check_bt_keyboard() calls check_ps2_keyboard()).  Pressing the Text Window area cancels popup windows and CW memory sending using 'ESC' in the PS2 keyboard's keystroke queue. This makes it easy to duplicate most any single-key keyboard commands.  Vertical scrolling with item select is in the near future.
+
+Rewrote the button event handler to run in a task separate of process_butttons(). Added 4 levels of press timer duration.  Button event info now stored in an array structure.  More responsive to breaking off a memory sending CW.
 
 Dec 24, 2025 - More dev on Touch buttons.  Tapping any button pops up a blue text window with text wrap enabled.  Tap the text box to clear the window.  Added a repeat mechanism - tap the same key and the window stays up with new text.  Future features planned include vertical scroll and item select.  For now, each tap of the 'MEM' button cycles through the 10 memories displaying their contents.  Tap window to exit. Plan is to enable displayed memory to be sent, and last memory selected should be remembered.  
 
@@ -29,7 +32,7 @@ Raised WPM max limit to 50WPM.  The port expander version won't reach this accur
 
 Dec 17, 2025 - The Paddle and Straight Key IO pins used on the MCP23017 Port Expander, and now also the local GPIO pins, are using interrupts for better performance.  The main program simply looks at a state variable set by the interrupts eliminating IO polling time.  Raised the max WPM rate to 42WPM. The local IO pins can do better than 50WPM.  More testing to come on the max for each configuration. 
             
-Nov 28, 2025 - Enabled touch on 5 buttons on lower unused part of the 3.2" display.  This capacitive touch screen is an ESP32-2432S032C-I clone using a GT911 touch controller. The TFT_eSPI library looks for a SPI touch controller which is used for resistive display versions such as the 3.5" which I have a build for here. It needed to be initialized as I2C bus #1 despite it using pins 21 and 22 because the touch library is using pins 33 and 32 and using I2C bus #0.  When Button #1 is pressed, a blue popup window is presented over the CW text scroll area with some test text in it.  After a few seconds, it goes away and the CW text is redrawn.  This window mechanism will be used for future features like help, menus, grid and callsign input, viewing memory contents, activating memories without a keyboard, etc.  Some of these are what a physical button can do if enabled today in the code, now can be touch.   
+Nov 28, 2025 - Enabled touch on 5 buttons (per row) on lower unused part of the 3.2" display.  This capacitive touch screen is an ESP32-2432S032C-I clone using a GT911 touch controller. The TFT_eSPI library looks for a SPI touch controller which is used for resistive display versions such as the 3.5" which I have a build for here. It needed to be initialized as I2C bus #1 despite it using pins 21 and 22 because the touch library is using pins 33 and 32 and using I2C bus #0.  When Button #1 is pressed, a blue popup window is presented over the CW text scroll area with some test text in it.  After a few seconds, it goes away and the CW text is redrawn.  This window mechanism will be used for future features like help, menus, grid and callsign input, viewing memory contents, activating memories without a keyboard, etc.  Some of these are what a physical button can do if enabled today in the code, now can be touch.   
 
 <img width="1146" height="610" alt="image" src="https://github.com/user-attachments/assets/b4512298-544b-4bc3-94d5-6bd83fdc7d14" />
 
