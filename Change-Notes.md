@@ -10,9 +10,9 @@ ____________________________________________
 Dec 26, 2025 - Assigned the first 5 buttons.  They will move around as more buttons are built. The ones with the highest estimated usage will land on the 1st and 2nd rows.
  - M1 repeat (M1-R, keyboard ALT-F1) to Button #1
  - List Memories (MEM) to Button #2 per below
- - WPM UP (W-U) to Button #3
- - WPM Down (W-D) to Button #4
- - Pause/Resume (WAIT/RES in label
+ - WPM UP (W-U, keyboard left cursor key) to Button #3
+ - WPM Down (W-D, keyboard right cursor key) to Button #4
+ - Pause/Resume (WAIT/RES, keyboard TAB) in label
 
 For buttons that toggle state like MEM. WAIT, and M1-R, the button colors invert while active until canceled.  M1-R is seen below.  The button background is actually solid white, not a light blue hatch.
 
