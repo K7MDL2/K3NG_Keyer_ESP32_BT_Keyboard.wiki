@@ -13,6 +13,7 @@ Dec 26, 2025 - Assigned the first 5 buttons.  They will move around as more butt
  - WPM UP (W-U, keyboard left cursor key) to Button #3
  - WPM Down (W-D, keyboard right cursor key) to Button #4
  - Pause/Resume (WAIT/RES, keyboard TAB) in label
+ - Buttons 6-8 are test text in a popup window
 
 For buttons that toggle state like MEM. WAIT, and M1-R, the button colors invert while active until canceled.  M1-R is seen below.  The button background is actually solid white, not a light blue hatch.
 
@@ -21,6 +22,14 @@ For buttons that toggle state like MEM. WAIT, and M1-R, the button colors invert
 Buttons can add keyboard equivalent keystroke values to the bt_keyboard() queue (check_bt_keyboard() calls check_ps2_keyboard()).  Pressing the Text Window area cancels popup windows and CW memory sending using 'ESC' in the PS2 keyboard's keystroke queue. This makes it easy to duplicate most any single-key keyboard commands.  Vertical scrolling with item select is in the near future.
 
 Rewrote the button event handler to run in a task separate of process_butttons(). Added 4 levels of press timer duration.  Button event info now stored in an array structure.  More responsive to breaking off a memory sending CW.
+
+I updated the 3.5" TFT, Text LCD, and the 1.9” image files.  All now use interrupts on the local keyer GPIO pins.  Sending a memory, the 
+ 1.	Text LCD  maxes out at 36WPM.   Don’t have a paddle hooked up to this one.  Likely due to the slow I2C display controller.
+ 2.	The 3.2” sounds like it works up to 45WPM.  Uses high speed SPI for the display and I2C for the touch controller and port expander.
+ 3.	The 1.9” sounds proper at 50WPM. Uses SPI.  No Touch
+ 4.	3.5” max speed ??? – Waiting for user test.  No port expander.
+
+If I could get rid of the audio pin conflict warning messages printed to the serial terminal, it might go even faster.  It takes time to write those long sentences after each dash and dot out the serial port.
 
 Dec 24, 2025 - More dev on Touch buttons.  Tapping any button pops up a blue text window with text wrap enabled.  Tap the text box to clear the window.  Added a repeat mechanism - tap the same key and the window stays up with new text.  Future features planned include vertical scroll and item select.  For now, each tap of the 'MEM' button cycles through the 10 memories displaying their contents.  Tap window to exit. Plan is to enable displayed memory to be sent, and last memory selected should be remembered.  
 
