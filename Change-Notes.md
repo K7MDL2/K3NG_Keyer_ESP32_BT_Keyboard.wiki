@@ -6,6 +6,10 @@
 >https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki
 
 ____________________________________________
+Dec 28 - Received a Hoysond 3.5" so I can test it locally.  Got touch working properly after adding calibration methods and setup data to the startup.  There are #defines to choose among several options.  Default is to use the cal data I measured which is likely good enough for most users.  
+
+I was testing macros and found a systemic issue around how memories are used internally vs displayed externally.  The inconsistences accepting 1 or 2 digits to play might be fixed by raising the memory number limit from 10 to 12.  There are 2 methods to display the stored memory - as 1-10 (vs 0-9).  One is to add +1 to each.  Another is to ad +10 to 0 and leave 1-9 alone.  Both methods are in use causing issues that show up when linking memories with macros (\Ixx command).  In other spots there is byte calculation 'memory-1' which when memory=0 results in unsigned 255 (or -1 signed) which is an invalid EEPROM memory location value.
+
 
 Dec 26, 2025 - Assigned the first 5 buttons.  They will move around as more buttons are built. The ones with the highest estimated usage will land on the 1st and 2nd rows.
  - M1 repeat (M1-R, keyboard ALT-F1) to Button #1
