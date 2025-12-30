@@ -40,18 +40,23 @@ When you run an esp-idf build on the command line or in VS Code, these libraries
 
 4. Install the needed libraries.  Copy them from this repo's 'components' folder to your Arduino\libraries folder.  You will see these external libraries (among others) reported at the end of a successful compile.  Some are only loaded when needed such as the GT911 for the 3.2" and HD44780 for the Text LCD.   As of Dec 30, I do not have the MCP23017 port expander set up for Arduino.  I am using an esp32 managed component and have to switch to a generic library, which there are several to choose amongst.
 
-    Using library BTKeyboard at version 0.1 in folder: D:\Documents\Arduino\libraries\BTKeyboard
-    Using library TFT_eSPI at version 2.5.43 in folder: D:\Documents\Arduino\libraries\TFT_eSPI
-    Using library TAMC_GT911 at version 1.0.2 in folder: D:\Documents\Arduino\libraries\gt911-arduino 
+`
+
+     Using library BTKeyboard at version 0.1 in folder: D:\Documents\Arduino\libraries\BTKeyboard
+     Using library TFT_eSPI at version 2.5.43 in folder: D:\Documents\Arduino\libraries\TFT_eSPI
+     Using library TAMC_GT911 at version 1.0.2 in folder: D:\Documents\Arduino\libraries\gt911-arduino 
+     Using library LiquidCrystal I2C at version 1.1.2 in folder: D:\Documents\Arduino\libraries\LiquidCrystal_I2C 
+`
 
 TAMC_GT911 (installs as gt911-arduino in the libraries folder) used for the DIYMALLS 3.2" capacitive touchscreen model. It uses a I2C GT911 touch controller.   The 3.5" Hoysond uses a XPT2046 touch controller and shares the SPI bus with the display.  TFT_eSPI has built in support for this.
 
-1. Rename main\main.cpp to main\main.ino
-2. Install TAMC_GT911 (from Arduino library manager or copy it from components\gt911-arduino)
-3. Copy components\bt_keyboard folder to Arduino libraries folder BTKeyboard
-4. Copy components\TFT_eSPI folder to Arduino libraries folder TFT_eSPI
-5. Copy components\TFT_e_SPI_Custom_Config files (not the folder) into libraries\TFT_eSPI\User_Setups folder
-6. Modify libraries\TFT_eSPI\User_Setup_Select.h file to use new paths to your User_Setups\Userxxx.h files.  For example, change the #include lines for each display type to look like this:  #include <User_Setups\User_Setup_IdeaSpark_170x320.h>
+5. Rename main\main.cpp to main\main.ino
+6. Install TAMC_GT911 (from Arduino library manager or copy it from components\gt911-arduino)
+7. Copy components\LiquidCrystal_I2C to Arduino libraries folder LiquidCrystal_I2C 
+8. Copy components\bt_keyboard folder to Arduino libraries folder BTKeyboard
+9. Copy components\TFT_eSPI folder to Arduino libraries folder TFT_eSPI
+10. Copy components\TFT_e_SPI_Custom_Config files (not the folder) into libraries\TFT_eSPI\User_Setups folder
+11. Modify libraries\TFT_eSPI\User_Setup_Select.h file to use new paths to your User_Setups\Userxxx.h files.  For example, change the #include lines for each display type to look like this:  #include <User_Setups\User_Setup_IdeaSpark_170x320.h>
 
 `
     ///////////////////////////////////////////////////////
@@ -80,11 +85,11 @@ TAMC_GT911 (installs as gt911-arduino in the libraries folder) used for the DIYM
     #endif
 `
 
-7. In the Arduino IDE Tools menu I use these settings for all boards.  The 1.9" is actually a 16MB board, the rest are 4MB.
+12. In the Arduino IDE Tools menu I use these settings for all boards.  The 1.9" is actually a 16MB board, the rest are 4MB.
 
 <img width="366" height="504" alt="image" src="https://github.com/user-attachments/assets/5d9159d3-af2e-415b-bc31-7f3a84722e04" />
 
-8. Compile and run.  Assuming BT is enabled (default) you will see a startup screen on the display and on the serial terminal y will see it list discovered BT and BLE devices.  If it finds none, it says so then begins normal keyer operation.  You can use the serial terminal to see status, do code practice training, configure things, program memories, play memories, send CW, or use the straight key if enabled, and the paddles if connected.  Some uses only use a keyboard or their logging program keyer support.
+13. Compile and run.  Assuming BT is enabled (default) you will see a startup screen on the display and on the serial terminal y will see it list discovered BT and BLE devices.  If it finds none, it says so then begins normal keyer operation.  You can use the serial terminal to see status, do code practice training, configure things, program memories, play memories, send CW, or use the straight key if enabled, and the paddles if connected.  Some uses only use a keyboard or their logging program keyer support.
 
 <img width="1190" height="412" alt="image" src="https://github.com/user-attachments/assets/540cebeb-9910-457f-a4e4-88b9895a5266" />
 
