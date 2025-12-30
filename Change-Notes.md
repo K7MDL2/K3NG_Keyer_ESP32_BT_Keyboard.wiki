@@ -6,6 +6,11 @@
 >https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki
 
 ____________________________________________
+
+Dec 29 - Tried to run the button check function as a parallel task on the 3.5" Hoysond to improve touch responsiveness as seen on the 3.2" display boards but it gets task WDT timeouts doing SPI bus ops.  This is because the touch and display share the SPI bus on the 3.5" and the touch portion of the library appears to not lock the SPI bus colliding with display updates.  If you pin the task to the same core as the main loop then it won't get WDT timeouts but offered no benefit either.  Would need to do a proper mutex implementation in the TFT_eSPI lib to resolve this.  Too much effort so not running touch in a task on this board.
+
+Changed the Z pressure value for the resistive touch controller and seems a decent compromise.  The 3.2" uses a capacitive touch panel and the controller is on I2C bus so the screen and touch run independently, therefor running touch in a separate task works well.
+
 Dec 28 - Received a Hoysond 3.5" so I can test it locally.  Got touch working properly after adding calibration methods and setup data to the startup.  There are #defines to choose among several options.  Default is to use the cal data I measured which is likely good enough for most users.  
 
 I was testing macros and found a systemic issue around how memories are used internally vs displayed externally.  The inconsistences accepting 1 or 2 digits to play are only partially fixed by raising the memory number limit from 10 to 12.  There are 2 methods to display the stored memory - as 1-10 (vs 0-9).  One is to add +1 to each.  Another is to ad +10 to 0 and leave 1-9 alone.  Both methods are in use causing issues that show up when linking memories with macros (\Ixx command).  In other spots there is byte calculation 'memory-1' which when memory=0 results in unsigned 255 (or -1 signed) which is an invalid EEPROM memory location value.   For now, you can only play, and insert (\I), memories 1-9 from the serial terminal.  A keyboard can use F10, F11, F12.
