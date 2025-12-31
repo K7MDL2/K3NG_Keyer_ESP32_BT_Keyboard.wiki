@@ -6,10 +6,13 @@
 >https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki
 
 ____________________________________________
+Dec 30 - made a few changes.  vTaskDelay(0) replaces mydelay(0).  These serve to reset the task WDT.  Fixed up some #feine boundaries such as making things compile when #define BT_KEYBOARD, TOUCH, and MCP23017 are switched off.  This came about today because I tested all 4 board models compiled under Arduino 2.3.7 with ESP32 Arduino 3.3.4 package.  It all works except for MCP2307 which needs to swap out to an Arduino compatible library, and only the Rii i8+ BLE keyboard works, no pairing code required, though it will not reconnect, a reboot is always required if connection is lost.  Created a new WIKI page describing the changes I made to compile with Arduino IDE.  I have not tested this in a clean install environment, just ran it in the current folders.  Precompiled images created for all boards.
 
 Dec 29 - Tried to run the button check function as a parallel task on the 3.5" Hoysond to improve touch responsiveness as seen on the 3.2" display boards but it gets task WDT timeouts doing SPI bus ops.  This is because the touch and display share the SPI bus on the 3.5" and the touch portion of the library appears to not lock the SPI bus colliding with display updates.  If you pin the task to the same core as the main loop then it won't get WDT timeouts but offered no benefit either.  Would need to do a proper mutex implementation in the TFT_eSPI lib to resolve this.  Too much effort so not running touch in a task on this board.
 
 Changed the Z pressure value for the resistive touch controller and seems a decent compromise.  The 3.2" uses a capacitive touch panel and the controller is on I2C bus so the screen and touch run independently, therefor running touch in a separate task works well.
+
+2 SPIFFS partitions are created.  One of the optional touch calibration methods stores the cal data in file on a partition.  It can also be used for Future icons, custom fonts, and config data.
 
 Dec 28 - Received a Hoysond 3.5" so I can test it locally.  Got touch working properly after adding calibration methods and setup data to the startup.  There are #defines to choose among several options.  Default is to use the cal data I measured which is likely good enough for most users.  
 
