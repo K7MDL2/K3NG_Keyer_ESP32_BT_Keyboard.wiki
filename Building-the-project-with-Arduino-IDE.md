@@ -30,15 +30,7 @@ When you run an esp-idf build on the command line or in VS Code, these libraries
 
 1. Clone this repo to your computer.  Having already built this under ESP-IDF, I convert to Arduino doing these steps:
 
-2. In File->Preferences->Settings edit the 'Additional boards manger URLs:' field to add these to what may already exist.  A comma separates each URL.
-
-    https://dl.espressif.com/dl/package_esp32_index.json
-    https://espressif.github.io/arduino-esp32/package_esp32_index.json
-    https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
-
-3. Install esp32 by Espressif System board package.  I tested with 3.3.4.  3.3.5 failed to install for me.
-
-4. Install the needed libraries.  Copy them from this repo's 'components' folder to your Arduino\libraries folder.  You will see these external libraries (among others) reported at the end of a successful compile.  Some are only loaded when needed such as the GT911 for the 3.2" and HD44780 for the Text LCD.   As of Dec 30, I do not have the MCP23017 port expander set up for Arduino.  I am using an esp32 managed component and have to switch to a generic library, which there are several to choose amongst.
+2. Install the needed libraries by copying them from this repo's 'components' folder to your Arduino\libraries folder.  You will see these external libraries (among others) reported at the end of a successful compile.  Some are only loaded when needed such as the GT911 for the 3.2" and HD44780 for the Text LCD.   As of Dec 30, I do not have the MCP23017 port expander set up for Arduino.  I am using an esp32 managed component and have to switch to a generic library, which there are several to choose amongst.
 
 `
 
@@ -50,13 +42,14 @@ When you run an esp-idf build on the command line or in VS Code, these libraries
 
 TAMC_GT911 (installs as gt911-arduino in the libraries folder) used for the DIYMALLS 3.2" capacitive touchscreen model. It uses a I2C GT911 touch controller.   The 3.5" Hoysond uses a XPT2046 touch controller and shares the SPI bus with the display.  TFT_eSPI has built in support for this.
 
-5. Rename main\main.cpp to main\main.ino
-6. Install TAMC_GT911 (from Arduino library manager or copy it from components\gt911-arduino)
-7. Copy components\LiquidCrystal_I2C to Arduino libraries folder LiquidCrystal_I2C 
-8. Copy components\bt_keyboard folder to Arduino libraries folder BTKeyboard
-9. Copy components\TFT_eSPI folder to Arduino libraries folder TFT_eSPI
-10. Copy components\TFT_e_SPI_Custom_Config files (not the folder) into libraries\TFT_eSPI\User_Setups folder
-11. Modify libraries\TFT_eSPI\User_Setup_Select.h file to use new paths to your User_Setups\Userxxx.h files.  For example, change the #include lines for each display type to look like this:  #include <User_Setups\User_Setup_IdeaSpark_170x320.h>
+3. Rename main\main.cpp to main\main.ino
+4. Install TAMC_GT911 (from Arduino library manager or copy it from components\gt911-arduino)
+5. Copy components\LiquidCrystal_I2C to Arduino libraries folder LiquidCrystal_I2C 
+6. Copy components\bt_keyboard folder to Arduino libraries folder BTKeyboard  - not the folder name change
+6a.  Copy the BTKeyboard\src files up one level to \BTKeyboard folder.  You can delete src or not.
+7. Copy components\TFT_eSPI folder to Arduino libraries folder TFT_eSPI
+8. Copy components\TFT_e_SPI_Custom_Config files (not the folder) into libraries\TFT_eSPI\User_Setups folder
+9. Modify libraries\TFT_eSPI\User_Setup_Select.h file to use new paths to your User_Setups\Userxxx.h files.  For example, change the #include lines for each display type to look like this:  #include <User_Setups\User_Setup_IdeaSpark_170x320.h>
 
 `
     ///////////////////////////////////////////////////////
@@ -84,12 +77,21 @@ TAMC_GT911 (installs as gt911-arduino in the libraries folder) used for the DIYM
       #include <User_Setup.h>           // Default setup is root library folder
     #endif
 `
+10. Open Arduino IDE
 
-12. In the Arduino IDE Tools menu I use these settings for all boards.  The 1.9" is actually a 16MB board, the rest are 4MB.
+11. In File->Preferences->Settings edit the 'Additional boards manger URLs:' field to add these to what may already exist.  A comma separates each URL.
+
+    https://dl.espressif.com/dl/package_esp32_index.json
+    https://espressif.github.io/arduino-esp32/package_esp32_index.json
+    https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
+
+12. Install esp32 by Espressif System board package.  I tested with 3.3.4.  3.3.5 failed to install for me.
+
+13. In the Arduino IDE Tools menu I use these settings for all boards.  The 1.9" is actually a 16MB board, the rest are 4MB.
 
 <img width="366" height="504" alt="image" src="https://github.com/user-attachments/assets/5d9159d3-af2e-415b-bc31-7f3a84722e04" />
 
-13. Compile and run.  Assuming BT is enabled (default) you will see a startup screen on the display and on the serial terminal y will see it list discovered BT and BLE devices.  If it finds none, it says so then begins normal keyer operation.  You can use the serial terminal to see status, do code practice training, configure things, program memories, play memories, send CW, or use the straight key if enabled, and the paddles if connected.  Some uses only use a keyboard or their logging program keyer support.
+14. Compile and run.  Assuming BT is enabled (default) you will see a startup screen on the display and on the serial terminal y will see it list discovered BT and BLE devices.  If it finds none, it says so then begins normal keyer operation.  You can use the serial terminal to see status, do code practice training, configure things, program memories, play memories, send CW, or use the straight key if enabled, and the paddles if connected.  Some uses only use a keyboard or their logging program keyer support.
 
 <img width="1190" height="412" alt="image" src="https://github.com/user-attachments/assets/540cebeb-9910-457f-a4e4-88b9895a5266" />
 
