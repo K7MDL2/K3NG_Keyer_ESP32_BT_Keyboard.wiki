@@ -18,17 +18,7 @@ I also use these external libraries.  More info below
     LiquidCrystal_I2C 1.5.0 by F Malpartida
     TAMC_GT911 ( gt911-arduino in the Arduino libraries folder)
     bt_keyboard (renamed to BTKeyboard in the Arduino libraries folder)
-
-The remaining required libraries reside in the esp-idf managed_components folder which are not in this repo.  These are libraries that are hosted by Espressif and when listed in the project file idf_component.yml, they are automatically downloaded during a built or project configuration.  During builds they are version checked and reported.  In ESP-IDF you can use idf.py update_dependencies to update them. Many will appear in your install but the key ones I installed are:
-
-    MCP23017 support is from esp-idf-lib/mcp23x17 managed component v1.1.9.
-    PCF8574 support is from esp-idf-lib_pcf8574 managed component v1.0.8.
-    4x20 LCD support is from panigrah_esp32-idf-hd44780 v 0.0.3
-    espressif_arduino-esp32 - The Arduino IDE will use the board support package and provide this library.
-
-When you run an esp-idf build on the command line or in VS Code, these libraries are populated if missing.   
-
-**Given that I have a working ESP-IDF to start with I am not sure yet what happens on a clean system with only Arduino IDE trying to build on this repository.**   I just rename main/main.cpp to main/main.ino and make some other small changes and then compile and it works.  How much work it takes to get the missing libraries installed on clean install is unknown to me yet.
+    MCP23017 is used in ESP-IDF, not used Arduino until I convert to a Arduino compatible library.
 
 ### Using Arduino IDE
 
