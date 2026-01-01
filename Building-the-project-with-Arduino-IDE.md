@@ -14,6 +14,7 @@ In ESP-IDF non-Espressif hosted libraries are included the 'component' folders w
 The library (aka component) TFT_eSPI is from my fork at https://github.com/K7MDL2/TFT_eSPI which has minor changes mostly around the User_Setup related files.
 
 I also use these external libraries.  More info below
+
     TFT_eSPI
     LiquidCrystal_I2C 1.5.0 by F Malpartida
     TAMC_GT911 ( gt911-arduino in the Arduino libraries folder)
