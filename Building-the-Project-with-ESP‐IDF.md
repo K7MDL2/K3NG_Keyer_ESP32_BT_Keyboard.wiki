@@ -26,6 +26,4 @@ The remaining required libraries reside in the esp-idf managed_components folder
 
 When you run an esp-idf build on the command line or in VS Code, these libraries are automatically populated if missing.   
 
-**Given that I have a working ESP-IDF to start with I am not sure yet what happens on a clean system with only Arduino IDE trying to build on this repository.**   I just rename main/main.cpp to main/main.ino and make some other small changes and then compile and it works.  How much work it takes to get the missing libraries installed on clean install is unknown to me yet.
-
 
