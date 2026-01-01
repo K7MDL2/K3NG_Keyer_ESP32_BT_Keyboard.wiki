@@ -1,12 +1,22 @@
 
 
 > [!NOTE]
->As of Nov 17, 2025, the precompiled .bin files have new offset numbers to use when flashing.  The Wiki pages for the 2 flash tools have been updated as well as Flash_Tool_Readme.txt.
+>As of Dec 31, 2025, the precompiled .bin files have new offset numbers to use when flashing.  The Wiki pages for the 2 flash tools have been updated as well as Flash_Tool_Readme.txt.
 > 
 >https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki
 
 ____________________________________________
-Dec 30 - 
+
+Dec 31 
+* Moved most button state info into an array of structure making it easier to track state across multiple rows and easier to add more buttons.  Soem items include hold, text on and off, 
+* Likely to move more button properties into the structures - coordinates, colors, to help keep track of them all.  
+* Able to have multiple buttons highlighted if appropriate across multiple rows for long duration ops.  
+* More consistent usage experience such as tap main window to ESC from a popup or most any function.
+* Better control of what buttons are allowed while certain other buttons are in hold, and ability to operate exclusively.
+* Began to implement the long press capability starting with memory keys.  M1 plays Memory 1 once.  Long press and it will highlight and repeat until canceled with main window tap. (Same at F1 and ALT-F1 on keyboard). 
+* Current Button assignments are for testing only and will be moved, new ones added.
+
+Dec 30
 * Made a few changes.  vTaskDelay(0) replaces mydelay(0).  These serve to reset the task WDT.  
 * Fixed up some #define boundaries such as making things compile when #define BT_KEYBOARD, TOUCH, and MCP23017 are switched off.  This came about today because I tested all 4 board models compiled under Arduino 2.3.7 with ESP32 Arduino 3.3.4 package.  It all works except for MCP2307 which needs to swap out to an Arduino compatible library, and only the Rii i8+ BLE keyboard works, no pairing code required, though it will not reconnect, a reboot is always required if connection is lost.  Created a new WIKI page describing the changes I made to compile with Arduino IDE.  I have not tested this in a clean install environment, just ran it in the current folders. See https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki/Building-the-project-with-Arduino-IDE for more.
 * Precompiled images created for all boards.
