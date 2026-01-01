@@ -1,19 +1,23 @@
 You can build this project with Arduino IDE (2.3.7) and it will work on all models I tested with the following limitations:
 
 1. MCP23017 Port Expander will not work until I convert to an Arduino compatible library.  Switch this feature off for each board.
-2. There is 1 BT keyboard known to work, the Rii i8+, which is a bit older and has both BLE and USB 2.4Ghz dongle capabilities.  Some newer versions appear to have dropped the BLE capability. You do not need to pair it each time you boot up to connect which is nice, but it does not reconnect on loss of connection, you have to reboot the CPU.  If you do not need a BT keyboard, you can turn this off.  It speeds up bootup time not having to search for a BT keyboard.  There is no harm in leaving it turned on (default) even if you do not use a BT keyboard today.
+
+2. There is 1 BT keyboard known to work, the Rii i8+, which has BLE capability.  Some versions appear to have dropped the BT capability. You do not need to pair it each time you boot up to connect which is nice, but it does not reconnect on loss of connection, you have to reboot the CPU.  If you do not need a BT keyboard, you can turn the BT Feature OFF and speed up bootup time.  There is no harm in leaving BT feature turned on (default) even if you do not use a BT keyboard today just takes several seconds at startup while it searches for a BT keyboard.
+
+You will need to copy and edit some library files, procedure is below.
 
 ### Understanding the ESP-IDF environment 
 
 I normally use ESP-IDF which gives me complete control, I can alter the source for the libraries easily which helps debugging. I also get fine grained control of debug info.  As of Dec 30, 2025, I am using Visual Studio Code with the ESP-IDF extension and ESP-IDF V5.5.2. I also use Arduino-esp32 library, currently at 3.3.5.  Under ESP-IDF the i8+, K380s and K380 keyboards all work, except the BLE keyboards (K380s and i8+) do not reconnect for some reason.  The K380 is seamless.  Under Arduino on the i8+ works as mentioned above.
 
-In ESP-IDF non-Espressif hosted libraries are including the component folders which are included in this repo.
-TFT_eSPI is from my fork at https://github.com/K7MDL2/TFT_eSPI which has minor changes mostly around the User_Setup related files.
+In ESP-IDF non-Espressif hosted libraries are included the 'component' folders which are included in this repo and is parallel to the 'main' folder.  
+The library (aka component) TFT_eSPI is from my fork at https://github.com/K7MDL2/TFT_eSPI which has minor changes mostly around the User_Setup related files.
 
-In addition to TFT_eSPI, I also use these external libraries.  More info below
-    LiquidCrystal_I2C 1.5.0 by F Malpartida.  
-    TAMC_GT911 (installs as gt911-arduino in the libraries folder)
-    BTKeyboard
+I also use these external libraries.  More info below
+    TFT_eSPI
+    LiquidCrystal_I2C 1.5.0 by F Malpartida
+    TAMC_GT911 ( gt911-arduino in the Arduino libraries folder)
+    bt_keyboard (renamed to BTKeyboard in the Arduino libraries folder)
 
 The remaining required libraries reside in the esp-idf managed_components folder which are not in this repo.  These are libraries that are hosted by Espressif and when listed in the project file idf_component.yml, they are automatically downloaded during a built or project configuration.  During builds they are version checked and reported.  In ESP-IDF you can use idf.py update_dependencies to update them. Many will appear in your install but the key ones I installed are:
 
@@ -43,13 +47,13 @@ When you run an esp-idf build on the command line or in VS Code, these libraries
 TAMC_GT911 (installs as gt911-arduino in the libraries folder) used for the DIYMALLS 3.2" capacitive touchscreen model. It uses a I2C GT911 touch controller.   The 3.5" Hoysond uses a XPT2046 touch controller and shares the SPI bus with the display.  TFT_eSPI has built in support for this.
 
 3. Rename main\main.cpp to main\main.ino
-4. Install TAMC_GT911 (from Arduino library manager or copy it from components\gt911-arduino)
+4. Install TAMC_GT911 (from Arduino library manager or copy it from components\gt911-arduino)  - note the folder name change
 5. Copy components\LiquidCrystal_I2C to Arduino libraries folder LiquidCrystal_I2C 
-6. Copy components\bt_keyboard folder to Arduino libraries folder BTKeyboard  - not the folder name change
-6a.  Copy the BTKeyboard\src files up one level to \BTKeyboard folder.  You can delete src or not.
+6. Copy components\bt_keyboard folder to Arduino libraries folder BTKeyboard  - note the folder name change
+6a. Copy the BTKeyboard\src files up one level to \BTKeyboard folder.  You can delete src or not.
 7. Copy components\TFT_eSPI folder to Arduino libraries folder TFT_eSPI
 8. Copy components\TFT_e_SPI_Custom_Config files (not the folder) into libraries\TFT_eSPI\User_Setups folder
-9. Modify libraries\TFT_eSPI\User_Setup_Select.h file to use new paths to your User_Setups\Userxxx.h files.  For example, change the #include lines for each display type to look like this:  #include <User_Setups\User_Setup_IdeaSpark_170x320.h>
+9. Modify libraries\TFT_eSPI\User_Setup_Select.h file to use new paths to your User_Setups\Userxxx.h files.  For example, change the #include lines for each display type to look like this:  #include <User_Setups\User_Setup_IdeaSpark_170x320.h>.  The text below shows what the final result looks like.
 
 `
     ///////////////////////////////////////////////////////
@@ -85,9 +89,9 @@ TAMC_GT911 (installs as gt911-arduino in the libraries folder) used for the DIYM
     https://espressif.github.io/arduino-esp32/package_esp32_index.json
     https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
 
-12. Install esp32 by Espressif System board package.  I tested with 3.3.4.  3.3.5 failed to install for me.
+12. Install esp32 by Espressif System board package.  I tested with 3.3.4.  3.3.5 failed to install for me.  It worked on a clean system.
 
-13. In the Arduino IDE Tools menu I use these settings for all boards.  The 1.9" is actually a 16MB board, the rest are 4MB.
+13. In the Arduino IDE Tools menu I use these settings for all boards.  The 1.9" is actually a 16MB board, the rest are 4MB.  Note the partion Type is set to 'Huge APP'.
 
 <img width="366" height="504" alt="image" src="https://github.com/user-attachments/assets/5d9159d3-af2e-415b-bc31-7f3a84722e04" />
 
