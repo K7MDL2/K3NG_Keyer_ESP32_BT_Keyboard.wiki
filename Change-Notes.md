@@ -7,6 +7,10 @@
 
 ____________________________________________
 
+Jan 1, 2026
+* Moved most button actions into their own functions. Process_buttons() now just calls a function assigned to a 'key'. A button is the onscreen touch graphic and touch zone.  A 'key' is a role assigned to a button.  Since there are many possible rows, many key are assigned to the same button object but assigned to unique rows.  The current row determines what keys takes results from a button.
+* Added a 3rd row and assigned meaningful roles to the keys in each row.  Looking for feedback on what the best key assignments might be. A couple of them just pop up a test window and test text.  These could be any role, or used to show something useful, TBD.  It is very easy to assign a key to any keyboard command.
+
 Dec 31 
 * Moved most button state info into an array of structure making it easier to track state across multiple rows and easier to add more buttons.  Soem items include hold, text on and off, 
 * Likely to move more button properties into the structures - coordinates, colors, to help keep track of them all.  
