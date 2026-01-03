@@ -6,6 +6,22 @@
 >https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki
 
 ____________________________________________
+Jan 2
+* Added main.ino file.  This is a mostly empty shim file with setup() and loop() that point to the main.cpp equivalent functions so that you can easily use Arduino IDE and not have to rename the main.cpp.  I use a CMake build flag to set a ESP-IDF only variable to reconfigure main.cpp as needed.
+* Extended the button system to add a single 16 button panel, 2 rows of 8, no Fx keys.  Sue TOUCH_BUTTON_16 to turn this one.  IT is default for the 3.5".  A 4.3" capacitive screen would look really nice and make the buttons a bit bigger.  With a larger screen I would likely replace the blue popup windows with a dedicated smaller message box under the main SCW text box, which I would reduce to 3 or 4 rows.
+
+Here is the 3.2" with 4 rows of 4 assignable keys.
+
+![20251226_024142](https://github.com/user-attachments/assets/50d8700e-1837-49a1-adbb-ce4abff10a45)
+
+Here is the 3.5" with the same key configuration.  Lots of extra space for more buttons (2 rows of 8).  A message box could replace the bottom row.
+
+![20260103_003452](https://github.com/user-attachments/assets/ba315b19-0779-4dc6-9dfa-8274a9a7c919)
+
+Now here is the 3.5" with 16 keys.
+
+![20260103_004828](https://github.com/user-attachments/assets/7b24fe12-2dd9-4baa-9649-87de83ece8b5)
+
 
 Jan 1, 2026
 * Moved most button actions into their own functions. Process_buttons() now just calls a function assigned to a 'key'. A button is the onscreen touch graphic and touch zone.  A 'key' is a role assigned to a button.  Since there are many possible rows, many key are assigned to the same button object but assigned to unique rows.  The current row determines what keys takes results from a button.
