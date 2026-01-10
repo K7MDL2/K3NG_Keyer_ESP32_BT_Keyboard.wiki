@@ -43,7 +43,11 @@ TAMC_GT911 (installs as gt911-arduino in the libraries folder) used for the DIYM
 5a. Copy the BTKeyboard\src files up one level to \BTKeyboard folder.  You can delete src or not.
 6. Copy components\TFT_eSPI folder to Arduino libraries folder TFT_eSPI
 7. Copy components\TFT_e_SPI_Custom_Config files (not the folder) into libraries\TFT_eSPI\User_Setups folder
-8. Modify libraries\TFT_eSPI\User_Setup_Select.h file to use new paths to your User_Setups\Userxxx.h files.  For example, change the #include lines for each display type to look like this:  #include <User_Setups\User_Setup_IdeaSpark_170x320.h>.  The text below shows what the final result looks like.
+8. Modify libraries\TFT_eSPI\User_Setup_Select.h file to use new paths to your User_Setups\Userxxx.h files.  For example, change the #include lines for each display type to look like this:  
+
+    #include <User_Setups\User_Setup_IdeaSpark_170x320.h>.  
+
+The text below shows what the final result looks like.
 
 `
     ///////////////////////////////////////////////////////
