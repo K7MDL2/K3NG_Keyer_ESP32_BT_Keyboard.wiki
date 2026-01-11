@@ -6,6 +6,11 @@
 >https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki
 
 ____________________________________________
+Jan 10
+* Changing some hardware related settings to have generic #define separating better the features of a particular display as many displays available often use the same parts and resolutions in different combinations.  Examples are GT911 or XPT2046 touch controller, 240x320 vs 320x480 resolution, panel of 16 touch buttons vs rotating single rows of buttons.  Added #define RES_320_480.  
+* Added a new display definition for a ESP32-3248S05C clone.  Has 320x480, 3.5", GT911 capacitive touch.  Still under test with a remote user, mostly getting touch to line up with the buttons.  Pin 21 is used by touch and external I2C, not sure how that will impact things if the MCP23017 is used.  Added #define TFT_320x480_CAP_LCD.
+
+
 Jan 2
 * Added main.ino file.  This is a mostly empty shim file with setup() and loop() that point to the main.cpp equivalent functions so that you can easily use Arduino IDE and not have to rename the main.cpp.  I use a CMake build flag to set a ESP-IDF only variable to reconfigure main.cpp as needed.
 * Extended the button system to add a single 16 button panel, 2 rows of 8, no Fx keys.  Sue TOUCH_BUTTON_16 to turn this one.  IT is default for the 3.5".  A 4.3" capacitive screen would look really nice and make the buttons a bit bigger.  With a larger screen I would likely replace the blue popup windows with a dedicated smaller message box under the main SCW text box, which I would reduce to 3 or 4 rows.
