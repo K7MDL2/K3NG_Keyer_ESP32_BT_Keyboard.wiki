@@ -8,7 +8,7 @@
 ____________________________________________
 Jan 10
 * Changing some hardware related settings to have generic #define separating better the features of a particular display as many displays available often use the same parts and resolutions in different combinations.  Examples are GT911 or XPT2046 touch controller, 240x320 vs 320x480 resolution, panel of 16 touch buttons vs rotating single rows of buttons.  Added #define RES_320_480.  
-* Added a new display definition for a ESP32-3248S05C clone.  Has 320x480, 3.5", GT911 capacitive touch.  Still under test with a remote user, mostly getting touch to line up with the buttons.  Pin 21 is used by touch and external I2C, not sure how that will impact things if the MCP23017 is used.  Added #define TFT_320x480_CAP_LCD.
+* Added a new display definition for a ESP32-3248S05C clone.  Has 320x480, 3.5", GT911 capacitive touch.   Pin 21 is free to use, resistor R25 is not installed isolating it from touch controller INT pin.  Added #define TFT_320x480_CAP_LCD.
 
 
 Jan 2
