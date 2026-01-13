@@ -9,6 +9,22 @@ ____________________________________________
 
 Jan 12
 * Merged relevant changes from the main K3NG repo added after 2022.  These are relatively small adding Polish CW training and several WINKEY fixes.  Most other changes in the last 4 years are related to Pico or Teensy MIDI.  I have deleted all non-ESP32 related files though in theory all original hardware .h files could be added back again and this repo run on non-ESP32 hardware.  This is because all ESP32 related changes use #define like all other hardware.  Since most of what I added in this repo is ESP32 related, there is not much sense for someone to use this repo in lieu of the original repo.
+* Assigned all keys to something useful.  Fixed up some button redraw issues and other screen artifacts. 
+  - PTTe is now Tx Enable/Disable - highlighted when disabled.  Ctl-I on keyboard.
+  - Wait is now Pause - Tab on keyboard
+  - Added Tx Select (Tx#1/2) to swap PTT and TX_Key lines between 2 transmitters.  Can be extended to the 6 supported by the keyer if you have the GPIO pins.
+  - Tone - Sidetone Off/Paddles Only/On, Ctl-O on keyboard
+  - Tune - Tune ON and Off, Ctl-T on keyboard.
+* All version hardware images are updated, displays Jan 12, 2026 on bootup screen.
+
+The 320x480 has 1 panel of 16 keys configured.
+
+<img width="567" height="375" alt="image" src="https://github.com/user-attachments/assets/8f99c474-d7e4-477b-8739-13284087310c" />
+
+The 240x320 version has the same 16 keys in 4 panels.
+
+<img width="627" height="385" alt="image" src="https://github.com/user-attachments/assets/d504d159-54ea-40c5-aeb7-b6c4f5a61116" />
+
 
 Jan 10
 * Changing some hardware related settings to have generic #define separating better the features of a particular display as many displays available often use the same parts and resolutions in different combinations.  Examples are GT911 or XPT2046 touch controller, 240x320 vs 320x480 resolution, panel of 16 touch buttons vs rotating single rows of buttons.  Added #define RES_320_480.  
