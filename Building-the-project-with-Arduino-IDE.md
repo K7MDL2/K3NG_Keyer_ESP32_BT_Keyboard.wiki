@@ -92,7 +92,11 @@ The text below shows what the final result looks like.
 
 <img width="366" height="504" alt="image" src="https://github.com/user-attachments/assets/5d9159d3-af2e-415b-bc31-7f3a84722e04" />
 
-13. Compile and run.  Assuming BT is enabled (default) you will see a startup screen on the display and on the serial terminal y will see it list discovered BT and BLE devices.  If it finds none, it says so then begins normal keyer operation.  You can use the serial terminal to see status, do code practice training, configure things, program memories, play memories, send CW, or use the straight key if enabled, and the paddles if connected.  Some uses only use a keyboard or their logging program keyer support.
+13. Choose one of the display types by uncommenting it.  This is inteh keyer_features_and_options_esp32_dev.h file.  Note the M5Stack is not working yet.
+ 
+<img width="1343" height="280" alt="image" src="https://github.com/user-attachments/assets/f71366d5-4f47-45de-ac39-64442d46ebbf" />
+
+14. Compile and run.  Assuming BT is enabled (default) you will see a startup screen on the display and on the serial terminal y will see it list discovered BT and BLE devices.  If it finds none, it says so then begins normal keyer operation.  You can use the serial terminal to see status, do code practice training, configure things, program memories, play memories, send CW, or use the straight key if enabled, and the paddles if connected.  Some uses only use a keyboard or their logging program keyer support.
 
 <img width="1190" height="412" alt="image" src="https://github.com/user-attachments/assets/540cebeb-9910-457f-a4e4-88b9895a5266" />
 
