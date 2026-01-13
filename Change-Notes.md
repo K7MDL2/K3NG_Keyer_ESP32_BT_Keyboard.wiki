@@ -6,6 +6,10 @@
 >https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki
 
 ____________________________________________
+
+Jan 12
+* Merged relevant changes from the main K3NG repo added after 2022.  These are relatively small adding Polish CW training and several WINKEY fixes.  Most other changes in the last 4 years are related to Pico or Teensy MIDI.  I have deleted all non-ESP32 related files though in theory all original hardware .h files could be added back again and this repo run on non-ESP32 hardware.  This is because all ESP32 related changes use #define like all other hardware.  Since most of what I added in this repo is ESP32 related, there is not much sense for someone to use this repo in lieu of the original repo.
+
 Jan 10
 * Changing some hardware related settings to have generic #define separating better the features of a particular display as many displays available often use the same parts and resolutions in different combinations.  Examples are GT911 or XPT2046 touch controller, 240x320 vs 320x480 resolution, panel of 16 touch buttons vs rotating single rows of buttons.  Added #define RES_320_480.  
 * Added a new display definition for a ESP32-3248S05C clone.  Has 320x480, 3.5", GT911 capacitive touch.   Pin 21 is free to use, resistor R25 is not installed isolating it from touch controller INT pin.  Added #define TFT_320x480_CAP_LCD.
