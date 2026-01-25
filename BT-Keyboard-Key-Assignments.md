@@ -34,6 +34,7 @@ Over time I will likely tweak a few keys to suit our local user group feedback. 
     CTRL-F5          Switch to TX #5
     CTRL-F6          Switch to TX #6
     CTRL-F9          Toggle between 4 or 6 digit Grid Square
+    CTRL-F10         Enable/Disable usage of GPS/Config data storage into memories
     END              Send serial number no increment
     ESC              Stop sending and clear buffer
     F1, F2, F3..     Play memory 1, 2, 3...
