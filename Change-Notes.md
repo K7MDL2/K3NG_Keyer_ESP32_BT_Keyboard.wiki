@@ -9,10 +9,10 @@ ____________________________________________
 Jan 24
 * Ctrl-F10 set ignore_gps flag (saved in EEPROM) as well as clear status row. Will not update memory and status row until toggled off.
 * Added grid square (FEATURE_GPS) to config (DEFAULT_GRID) and on status row, stores config or future GPS into configured memory (GRID_MEMORY) and config EEPROM.  Populate memory when a valid GPS grid square is available (if ignore_GPS is not set).
-* Ctrl-F9 toggles 4 or 6 grid square digits. 
+* Ctrl-F9 toggles 4 or 6 grid square digit format when storing GPS/Config sourced Grid into memory
 * Ctrl-F10 clears grid in status row and will not populate grid memory on boot.  Sets ignore_gps in EEPROM.
-* Added Transmitter # to status row.
-* Status row has 00:00:00 placeholder for future GPS time
+* Added GREEN Transmitter # to status row.  Changes color to RED when TX is disabled.
+* Status row has YELLOW color 00:00:00 placeholder for future GPS time.  It is turned GREY when no valid time source is available.
 
 Jan 12
 * Merged relevant changes from the main K3NG repo added after 2022.  These are relatively small adding Polish CW training and several WINKEY fixes.  Most other changes in the last 4 years are related to Pico or Teensy MIDI.  I have deleted all non-ESP32 related files though in theory all original hardware .h files could be added back again and this repo run on non-ESP32 hardware.  This is because all ESP32 related changes use #define like all other hardware.  Since most of what I added in this repo is ESP32 related, there is not much sense for someone to use this repo in lieu of the original repo.
