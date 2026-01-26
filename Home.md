@@ -24,4 +24,4 @@ I am only testing K3NG Features I use.  There are many features I will never tes
 
 To configure for one of the supported displays, see this Wiki page: https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki/Select-Display-Type-for-Build
 
-I have been moving to break out more cleanly things like display resolution vs touch controller, vs button format, and other features like port expander and GPS.  The goals is to be able to add new controllers and resolutions in combo with existing ones where possible though config settings.
+I have been moving to break out more cleanly things like display resolution vs touch controller, vs button format, and other features like port expander and GPS.  The goals is to be able to add new controllers and resolutions in combo with existing ones where possible through config settings.
