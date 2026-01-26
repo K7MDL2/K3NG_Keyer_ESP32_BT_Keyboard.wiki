@@ -8,8 +8,8 @@
 ____________________________________________
 
 Jan 25
-* Added code for GPS NMEA strings to process grid square to 8 places.  Only first 4 or 6 places are copied into MemoryX (X=9 by default).  All 8 are displayed in the status row. 
-* NMEA time (hr:min:sec) is displayed in status row.  If no valid time at startup (00:00:00), or loss of connection > 5 seconds, the time displayed is turned grey.  Valid time is yellow.  It should update every 1 second from $GPRMC messages arriving every 1 second from a GPS.
+* Added code for GPS NMEA strings to process grid square to 8 places.  Only first 4 or 6 places are copied into MemoryX (X=9 by default).  All 8 are displayed in the status row.  A single beep is issued when the grid square changes.  The last grid used is retained on display after loss of GPS connection.  
+* NMEA time (hr:min:sec) is displayed in status row.  If no valid time at startup (00:00:00), or loss of connection > 5 seconds, the time displayed is turned grey.  Valid time is yellow.  It should update every 1 second from $GPRMC messages arriving every 1 second from a GPS.  If time is grey, then the grid square value is the last value seen and may be incorrect if you move.
 * New settings in _keyer_features_and_options_esp32_dev.h_ control the GPS feature
 
        #define FEATURE_GPS  // if enabled and not GPS, use DEFAULT_GRID = "" and supply memory 9 with a grid manually.
