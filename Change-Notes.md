@@ -23,6 +23,7 @@ Jan 25
        #define GPS_RX_PIN      35 // will conflict with NCP23017 if used     
 
 * There is a new file _nmea.h_ that has some NMEA strings for time and location in grids EM10 and CN87 for testing without a GPS source.  Set #define GPS_TEST to enable it.  It is read once at startup.
+* New components for GPS added.   TimeLib and TinyGPSPlus-ESP32 are Arduino libraries with a CMakeLists.txt added.  You can copy them as-is to your Arduino/libraries folder if compile this under Arduini IDE.
 
 <img width="627" height="385" alt="image" src="https://github.com/user-attachments/assets/da19e558-d734-4327-8b30-68130b4608d2" />
 
