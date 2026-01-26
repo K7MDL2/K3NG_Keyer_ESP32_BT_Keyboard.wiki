@@ -28,6 +28,7 @@ Currently you will see subfolders for the display types I currently support.  Th
     /precompiled_images/TFT_1_9_IDEASPARK_LCD
     /precompiled_images/TEXT_I2C_4x20_LCD
     /precompiled_images/TFT_HOSYOND_320x480_LCD
+    /precompiled_images/TFT_320x480_CAP_LCD
 
 Inside each subfolder you will find 3 bin files, they are the same 3 filenames in each folder.
 
