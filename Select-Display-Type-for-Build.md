@@ -12,6 +12,7 @@ You simply uncomment the chosen display model. The rest of the code uses your se
     #define DISPLAY_TYPE TFT_3_2_DIYMALLS_LCD  // 240x320
     //#define DISPLAY_TYPE M5STACK_CORE2_LCD
     //#define DISPLAY_TYPE TFT_HOSYOND_320x480_LCD  // 320x480 
+    //#define DISPLAY_TYPE TFT_320x480_CAP_LCD  // Sparkle or DIYMalls 3.5" ST7796 320x480 with GT911 capacitive touch
 
 _____________________________________________
 
