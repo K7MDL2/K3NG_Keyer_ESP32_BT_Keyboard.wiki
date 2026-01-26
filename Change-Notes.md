@@ -6,6 +6,27 @@
 >https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki
 
 ____________________________________________
+
+Jan 25
+* Added code for GPS NMEA strings to process grid square to 8 places.  Only first 4 or 6 places are copied into MemoryX (X=9 by default).  All 8 are displayed in the status row. 
+* NMEA time (hr:min:sec) is displayed in status row.  If no valid time at startup (00:00:00), or loss of connection > 5 seconds, the time displayed is turned grey.  Valid time is yellow.  It should update every 1 second from $GPRMC messages arriving every 1 second from a GPS.
+* New settings in _keyer_features_and_options_esp32_dev.h_ control the GPS feature
+
+       #define FEATURE_GPS  // if enabled and not GPS, use DEFAULT_GRID = "" and supply memory 9 with a grid manually.
+       #define GPS_BAUD_RATE 4800    // for the hardware serial port for GPS connection if used.
+       #define GPS_SERIAL_INVERT 1   // invert the RX_pin signal if needed.  Common if connecting without buffers.
+       //#define GPS_TEST  // uses nmea.h to provide simulated NMEA for CN87 or EM10 grids
+       #define DEFAULT_GRID "CN87ts" 
+
+* The GPS hardware serial RX pin is defined in _keyer_pin_settings_esp32_dev_.  Note this serail RX pin cannot be relocated to a port expander.
+
+       #define GPS_RX_PIN      35 // will conflict with NCP23017 if used     
+
+* There is a new file _nmea.h_ that has some NMEA strings for time and location in grids EM10 and CN87 for testing without a GPS source.  Set #define GPS_TEST to enable it.  It is read once at startup.
+
+<img width="627" height="385" alt="image" src="https://github.com/user-attachments/assets/da19e558-d734-4327-8b30-68130b4608d2" />
+
+
 Jan 24
 * Ctrl-F10 set ignore_gps flag (saved in EEPROM) as well as clear status row. Will not update memory and status row until toggled off.
 * Added grid square (FEATURE_GPS) to config (DEFAULT_GRID) and on status row, stores config or future GPS into configured memory (GRID_MEMORY) and config EEPROM.  Populate memory when a valid GPS grid square is available (if ignore_GPS is not set).
