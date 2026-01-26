@@ -22,4 +22,6 @@ This project is built under ESP-IDF.  While it can be built under the Arduino ID
 
 I am only testing K3NG Features I use.  There are many features I will never test, especially for the text LCD displays.  You can look at the .h files to see what pins and feature/options I have set.  If you would like me to enable a Feature by default, or test/fix it, please open a new Issue (as bug or enhancement) and I will see it and then comment and/or take action if I can.
 
-To select for one of the supported displays see this Wiki page: https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki/Select-Display-Type-for-Build
+To configure for one of the supported displays, see this Wiki page: https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki/Select-Display-Type-for-Build
+
+I have been moving to break out more cleanly things like display resolution vs touch controller, vs button format, and other features like port expander and GPS.  The goals is to be able to add new controllers and resolutions in combo with existing ones where possible though config settings.
