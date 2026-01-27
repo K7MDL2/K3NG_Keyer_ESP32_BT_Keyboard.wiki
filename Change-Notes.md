@@ -7,6 +7,13 @@
 
 ____________________________________________
 
+Jan 26
+* Removed 1 icon from status bar and spaced out the remaining fields evenly.  The 8-digit grid square from a GPS can get quite wide for certain values like CN87ww44 due to proportional font used.
+* Received and wired up an external serial GPS puck targeted to the drome market with i2c compass and temperature. Changed baud to 38400 and it worked.  I plan to get the i2c running on it to collect temperature and the magnetic heading (maybe use memory 12 to store the offset (declination) for true north for pointing dish on a tripod.  [Serial GPS](https://www.amazon.com/dp/B08NY9JSZ3)
+
+<img width="780" height="500" alt="image" src="https://github.com/user-attachments/assets/38f3b437-8d34-40b1-a5b9-4e1bde73ad76" />
+
+
 Jan 25
 * Added code for GPS NMEA strings to process grid square to 8 places.  Only first 4 or 6 places are copied into MemoryX (X=9 by default).  All 8 are displayed in the status row.  A single beep is issued when the grid square changes.  The last grid used is retained on display after loss of GPS connection.  
 * NMEA time (hr:min:sec) is displayed in status row.  If no valid time at startup (00:00:00), or loss of connection > 5 seconds, the time displayed is turned grey.  Valid time is yellow.  It should update every 1 second from $GPRMC messages arriving every 1 second from a GPS.  If time is grey, then the grid square value is the last value seen and may be incorrect if you move.
