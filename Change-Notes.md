@@ -9,7 +9,9 @@ ____________________________________________
 
 Jan 26
 * Removed 1 icon from status bar and spaced out the remaining fields evenly.  The 8-digit grid square from a GPS can get quite wide for certain values like CN87ww44 due to proportional font used.
-* Received and wired up an external serial GPS puck targeted to the drome market with i2c compass and temperature. Changed baud to 38400 and it worked.  I plan to get the i2c running on it to collect temperature and the magnetic heading (maybe use memory 12 to store the offset (declination) for true north for pointing dish on a tripod.  [Serial GPS](https://www.amazon.com/dp/B08NY9JSZ3)
+* Received and wired up an external serial GPS puck targeted to the drome market with i2c compass and temperature. Changed baud to 38400 and it worked.  I plan to get the i2c running on it to collect temperature and the magnetic heading (maybe use memory 12 to store the offset (declination) for true north for pointing dish on a tripod.  Details on the wiring are at https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki/External-Serial-GPS-with-Compass
+
+https://www.amazon.com/dp/B08NY9JSZ3
 
 <img width="780" height="500" alt="image" src="https://github.com/user-attachments/assets/38f3b437-8d34-40b1-a5b9-4e1bde73ad76" />
 
