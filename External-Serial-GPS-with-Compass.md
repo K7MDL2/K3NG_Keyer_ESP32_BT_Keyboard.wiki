@@ -3,7 +3,7 @@ https://www.amazon.com/dp/B08NY9JSZ3
 
 <img width="725" height="391" alt="image" src="https://github.com/user-attachments/assets/21d10364-7009-4629-b2db-e3665b834d68" />
 
-The specs are reported outdated and reviewers say the GPS inside is a U-Blox Neo-M10 with a magnetic compass IST8310 which has temperature included.  I2c address is 0x0E.   Default baud rate is 38400, N,8,1.
+The specs are reported outdated and reviewers say the GPS inside is a U-Blox Neo-M10 with a magnetic compass IST8310 which has temperature compensation.  I2c address is 0x0E.   Default baud rate is 38400, N,8,1.
 
 Here the old pic shows a Neo-M8 GPS
 
