@@ -13,7 +13,7 @@ I cut off the white JST connectors and soldered on a mini plastic waterproof 13p
 
 <img width="455" height="380" alt="image" src="https://github.com/user-attachments/assets/df99d441-af28-4576-a36c-bcd81b7f9c32" />
 
-This is marketed to the drone market with wiring APM 2.8 compatible.  The wire colors and their function is also obvious from the internal picture as the PCB has pin function silk screening.   I plan on reading the i2c compass and temperature, use memory 12 to program the declination and display true north, magnetic if memory 12 is empty.  This is useful for pointing a dish.
+This is marketed to the drone market with wiring APM 2.8 compatible.  The wire colors and their function is also obvious from the internal picture as the PCB has pin function silk screening.   I read the i2c compass.  Considering using memory 12 to program the declination (overriding the configured value), and can then display true north. This is useful for pointing a microwave antenna.
 
 <img width="424" height="378" alt="image" src="https://github.com/user-attachments/assets/fdb7e1c6-4180-47d4-ae57-b7b21d0a013d" />
 
