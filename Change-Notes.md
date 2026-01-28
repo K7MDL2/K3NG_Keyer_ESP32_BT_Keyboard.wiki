@@ -7,6 +7,15 @@
 
 ____________________________________________
 
+Jan 27
+* Swapped out the MCP23017 library component with another library that uses Wire for i2c access.  This lets it play nice with the newly added i2c compass feature.  Certain boards need to use wire1 (bus 1) vs the default wire (bus 0) since the TP controllers on at least one touch display (3.2") grab bus 0 first.  See #define USE_WIRE1 below.
+* The 3.2" capacitive touch display has only 3 unique GPIO pins available.  There are several more used for the SD card and pin 36 has a pullup resistor R3 and runs to U3 which is not installed (would be a XPT2046 resistive controller).  Much work was done to account for every pin and assign them to make things happy (some have no input pullup so cannot be used for paddles or straight key).  The Touch interrupt default is pin 21 via R25 which is not installed, this lets it be free to work as an I2C pin.
+* Several GPS modules come with onboard compass and maybe accelerometers as these are often used in drones (BN220, some neo M8N and M10N modules for example). These use i2c.  GPS uses serial.  I added code to read the magnetometer x, y, and z, then print the computed heading on the serial terminal every 10 seconds.  I am thinking of displaying this in a popup window via a BT keyboard and/or using one of the touch buttons, maybe take over the M8 button, TBD
+* New feature and options.h #defines are:
+  * DECLINATION (14.5f) - This is your declination in decimal degrees.  It is converted to radians in the code and added to the computed heading.  +14.5degrees near Seattle, WA, USA.  Change it to your local value.
+  * FEATURE_COMPASS - enables reading the i2c magnetometer.  Shares the i2c bus with the MCP23017 if enabled.
+  * USE_WIRE1 // used to avoid conflict with i2c touch which grabs i2c bus 0 first.  Substitutes Wire1 for Wire in the code.
+
 Jan 26
 * Removed 1 icon from status bar and spaced out the remaining fields evenly.  The 8-digit grid square from a GPS can get quite wide for certain values like CN87ww44 due to proportional font used.
 * Received and wired up an external serial GPS puck targeted to the drome market with i2c compass and temperature. Changed baud to 38400 and it worked.  I plan to get the i2c running on it to collect temperature and the magnetic heading (maybe use memory 12 to store the offset (declination) for true north for pointing dish on a tripod.  Details on the wiring are at https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki/External-Serial-GPS-with-Compass
