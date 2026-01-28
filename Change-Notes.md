@@ -6,6 +6,8 @@
 >https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki
 
 ____________________________________________
+Jan 28
+* If the compass feature is enabled, **CTRL-F8** will raise a blue popup window with the computed heading displayed every 1 second.  Otherwise, the heading is displayed on the terminal every 5 seconds (for now). The compass value is not calibrated yet.   **CTRL-F8** and **ESC** will remove the window.  Since one of the uses of this keyer is to send beacon messages, this is useful when pointing a microwave dish.  Many GPS modules have a magnetometer so might as well use it.  No touch button assigned to this yet.
 
 Jan 27
 * Swapped out the MCP23017 library component with another library that uses Wire for i2c access.  This lets it play nice with the newly added i2c compass feature.  Certain boards need to use wire1 (bus 1) vs the default wire (bus 0) since the TP controllers on at least one touch display (3.2") grab bus 0 first.  See #define USE_WIRE1 below.
