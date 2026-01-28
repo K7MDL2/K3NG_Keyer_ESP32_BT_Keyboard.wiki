@@ -27,13 +27,14 @@ Over time I will likely tweak a few keys to suit our local user group feedback. 
     CTRL-T           Tune
     CTRL-U           Manual PTT Toggle
     CTRL-W           Set WPM
-    CTRL-F1          Switch to TX #1
-    CTRL-F2          Switch to TX #2
+    CTRL-F1          Switch to TX #1  
+    CTRL-F2          Switch to TX #2 (number of transmitters depends on #define MAX_TX_PORTS value)
     CTRL-F3          Switch to TX #3
     CTRL-F4          Switch to TX #4
     CTRL-F5          Switch to TX #5
     CTRL-F6          Switch to TX #6
-    CTRL-F9          Toggle between 4 or 6 digit Grid Square
+    CTRL-F8          Toggles a popup window displaying heading value every 1s (enabled with FEATURE_COMPASS)
+    CTRL-F9          Toggle between 4 or 6 digit Grid Square. For 6 digits, you must have configured 6 or more digits or have GPS active
     CTRL-F10         Enable/Disable usage of GPS/Config data storage into memories
     END              Send serial number no increment
     ESC              Stop sending and clear buffer
