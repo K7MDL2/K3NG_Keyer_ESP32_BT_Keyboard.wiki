@@ -6,6 +6,13 @@
 >https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki
 
 ____________________________________________
+Jan 29
+* Rewrote the GPS data handling to simplify and add validation to manually entered grid square (Memory and Config file source). Applied concept of source where each validates its own data then calls process_cps() with its source ID.  The highest priority source that is not blank is chosen for the global grid square usage and display. The order is Memory->GPS->default grid from config file.  More complicated than the Declination.  Maybe in the future I will use the keyboard to collect the dec ad grid directly and skip the memory storage step.
+* CTRL-Y cycles through common baud rates.  The config file has the default but uses of precompiled images need a way to change the baud rate for their chosen device.   
+* CTRL-F11 now programs memory 11 (per config file) and sets the grid as the global grid square.  You can hit CTRL-Y to change the baud rate and force loss of GPS comms. This will cause a fall back to the next lower non-blank source. Handy for testing.  If you do not want to use the manually entered grid and fall back to the GPS, then hit CTRL-F11 and just hit enter.  The now empty memory will cause a fallback.  If there is no valid GPS output or connection, then it falls back again to the config file default if it is valid with 4-8 alphanumeric digits.
+* Refer the keyboard command Wiki page for current assignments as some have moved in the last few builds.
+* Did a full pin mapping for the 3.2" previously and today the 1.9" CPU and optimized the pin assignments, in most cases gained TX1 and TX2 PTT and key_line pins.
+
 Jan 28
 * If the compass feature is enabled, **CTRL-F8** will raise a blue popup window with the computed heading displayed every 1 second.  Otherwise, the heading is displayed on the terminal every 5 seconds (for now). The compass value is not calibrated yet.   **CTRL-F8** and **ESC** will remove the window.  Since one of the uses of this keyer is to send beacon messages, this is useful when pointing a microwave dish.  Many GPS modules have a magnetometer so might as well use it.  No touch button assigned to this yet.
 
