@@ -27,6 +27,7 @@ Over time I will likely tweak a few keys to suit our local user group feedback. 
     CTRL-T           Tune
     CTRL-U           Manual PTT Toggle
     CTRL-W           Set WPM
+    CTRL-Y           Cycle though GPS serial baud rate.  Choices are 4800, 9600, 38400, 57600, 115200.
     CTRL-F1          Switch to TX #1  
     CTRL-F2          Switch to TX #2 (number of transmitters depends on #define MAX_TX_PORTS value)
     CTRL-F3          Switch to TX #3
@@ -35,7 +36,9 @@ Over time I will likely tweak a few keys to suit our local user group feedback. 
     CTRL-F6          Switch to TX #6
     CTRL-F8          Toggles a popup window displaying heading value every 1s (enabled with FEATURE_COMPASS)
     CTRL-F9          Toggle between 4 or 6 digit Grid Square. For 6 digits, you must have configured 6 or more digits or have GPS active
-    CTRL-F10         Enable/Disable usage of GPS/Config data storage into memories
+    CTRL-F10         Enable/Disable usage of Grid sources.  Dims clock if active to show data ignored.  Memories F11 and F12 are normal now.
+    CTRL-F11         Enter grid square between 4-8 digits, or none to clear
+    CTRL-F12         Enter Declination for compass feature.  Display is formatted for 3.2 digits but uses what you entered
     END              Send serial number no increment
     ESC              Stop sending and clear buffer
     F1, F2, F3..     Play memory 1, 2, 3...
