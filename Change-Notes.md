@@ -13,6 +13,7 @@ Jan 29
 * Refer the keyboard command Wiki page for current assignments as some have moved in the last few builds.
 * Did a full pin mapping for the 3.2" previously and today the 1.9" CPU and optimized the pin assignments, in most cases gained TX1 and TX2 PTT and key_line pins.
 * Still have CTRL-F8 (display heading in window) and CTRL-F9 (Toggle ignore GPS)
+* Need to figure out how to calibrate the compass
 
 Jan 28
 * If the compass feature is enabled, **CTRL-F8** will raise a blue popup window with the computed heading displayed every 1 second.  Otherwise, the heading is displayed on the terminal every 5 seconds (for now). The compass value is not calibrated yet.   **CTRL-F8** and **ESC** will remove the window.  Since one of the uses of this keyer is to send beacon messages, this is useful when pointing a microwave dish.  Many GPS modules have a magnetometer so might as well use it.  No touch button assigned to this yet.
