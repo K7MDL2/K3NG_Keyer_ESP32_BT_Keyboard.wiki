@@ -16,11 +16,11 @@ You simply uncomment the chosen display model. The rest of the code uses your se
 
 _____________________________________________
 
-### Find and Use the bin files
+### Find and Use the Precompiled firmware files
 
-Once you have compiled with a chosen display (if any), your IDE should upload to your target CPU for you.  If you want to find the compiled .bin files, or want to flash them manually, find the files per below.
+Once you have compiled with a chosen display (if any), your IDE should upload to your target CPU for you.  If you prefer to skip using the IDE and compiling this project, you can download precompiled images and flash them to your CPU manually.  Find the files per below.
 
-As of Nov 10, 2025 I have automated creation of compiled program files for each display model supported.  The display model name forms the subfolder name where that model's bin files are collected.
+I have automated creation of compiled program files for each display model supported.  The display model name forms the subfolder name where that model's bin files are collected.
 
 Currently you will see subfolders for the display types I currently support.  Their names are self-explanatory.
 
