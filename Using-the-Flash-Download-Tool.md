@@ -7,12 +7,6 @@
     K3NG_Keyer.bin      0x20000
     partition-table.bin 0x9000
 
-Between Nov 17, 2025 and Dec 31, the precompiled .bin files have these offset numbers to use when flashing. Use the numbers below:
-    
-    bootloader.bin      0x1000
-    K3NG_Keyer.bin      0x10000
-    partition-table.bin 0x8000
-
 If you are not into software development, do not fear!
 
 You do not need to install the esp-idf development environment to flash the latest firmware onto your CPU module.  Espressif has a firmware flashing tool that runs on Windows.  The link below explains how to use the tool and has the link to download the tool.  The zip file sets off a false positive on virus scan.  The .exe file inside the zip is signed and checks out fine, this is a documented issue.
@@ -39,7 +33,8 @@ Below are Flash Download Tool screen shots from my system.
 
 The main application interface will now open.  The filename boxes will initially be blank. Here I have entered the filenames described in steps below along with memory location data called offsets.
 
-_**Be sure to use the offset listed at the top of this page relevant to the image date you are using.  They change periodically.  The images are just an example.**_
+> [!NOTE] 
+> Be sure to use the offsets (the 0xYYYY numbers) listed at the top of this page relevant to the image date you are using.  They change periodically. The images pasted below are just a generic example.
 
 <img width="841" height="693" alt="image" src="https://github.com/user-attachments/assets/9c4fc45a-60f4-4fb7-8a6c-59917c3d6a1a" />
 
