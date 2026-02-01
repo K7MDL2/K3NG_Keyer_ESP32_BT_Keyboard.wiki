@@ -12,7 +12,7 @@ Jan 29
 * CTRL-F11 now programs memory 11 (per config file) and sets the grid as the global grid square.  If you do not want to use the manually entered grid and fall back to the GPS, then hit CTRL-F11 and just hit enter.  The now empty memory will cause a fallback to the next lower non-blank source. Handy for testing.  If there is no valid GPS output or connection, then it falls back again to the config file default if it is valid with 4-8 alphanumeric digits. So if the memory is blank, and you hit CTRL-Y to change the baud rate and force loss of GPS comms, it will cause the config file default to be used.  Same thing in opposite such as initial bootup and no GPS connected.  If no memory or GPS, then it just uses the default in the config file.
 * Refer the keyboard command Wiki page for current assignments as some have moved in the last few builds.
 * Did a full pin mapping for the 3.2" previously and today the 1.9" CPU and optimized the pin assignments, in most cases gained TX1 and TX2 PTT and key_line pins.
-* Still have CTRL-F8 (display heading in window) and CTRL-F9 (Toggle ignore GPS)
+* Still have CTRL-F8 (display heading in window), CTRL-F9(Toggle 4 or 6-digit grid format in Memory 9), and CTRL-F10 (Toggle ignore GPS)
 * Need to figure out how to calibrate the compass
 
 Jan 28
