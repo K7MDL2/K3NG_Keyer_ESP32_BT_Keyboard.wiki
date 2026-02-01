@@ -15,6 +15,8 @@ I cut off the white JST connectors and soldered on a mini plastic waterproof 13p
 
 This is marketed to the drone market with wiring APM 2.8 compatible.  The wire colors and their function is also obvious from the internal picture as the PCB has pin function silk screening.   
 
+<img width="424" height="378" alt="image" src="https://github.com/user-attachments/assets/fdb7e1c6-4180-47d4-ae57-b7b21d0a013d" />
+
 I read the i2c compass and serial GPS NMEA data.  
 
 Default declination is 0 degrees (so indicates magnetic north) and can be configured in keyer and options .h file.   Declination is added to indicate true north based on where you are in the world. If FEATURE_COMPASS is enabled, if Memory 11 is blank, then the default declination is copied into it at startup.  Ctrl-F12 stores your manually entered declination value into Memory 11. Memory 11 is what is used.  Ctrl-F7 will pop up a window and display the heading and declination value used twice a second, intended to be used for pointing VHF and microwave antennas (once calibration is sorted out).
@@ -23,5 +25,4 @@ The serial GPS is read continuously. The display time is updated every 1 second 
 
 The displayed 8 digit grid square is updated when it changes, along with a single beep tone.  When there is loss of comms to the GPS or the GPS value is invalid, it turns gray and is filled in with the default grid from the keyer features and options header file. A manually entered grid can be entered into F11 as any normal memory. If you use Ctrl-F11, the value is validated, 4-8 places, alphanumeric, it is stored into EEPROM and shown in the status row. It overrides the GPS value, which in turn overrides the default value.
 
-<img width="424" height="378" alt="image" src="https://github.com/user-attachments/assets/fdb7e1c6-4180-47d4-ae57-b7b21d0a013d" />
 
