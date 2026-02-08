@@ -6,6 +6,15 @@
 >https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki
 
 ____________________________________________
+
+Feb 7 2026
+* Reworked some minor parts of GPS update flagging, set system time when there is valid GPS time for future use.
+* Fixed a major issue. When Touch was enabled, some characters typed on the BT keyboards were not sent out on CW.  2 fixes were applied.  
+   *  1st problem was double dipping the queue.  Both BT and Touch were calling the same queue, latest one wins overwriting and thus losing the other character pulled.
+   *  check_bt_keyboard() only processed 1 BT keystroke string to extract a character each time it was called.  When keyboard characters were typed too fast, the extra characters were presented but ignored. It now loops and processes all keystrokes available.
+* Several unused files were deleted.
+* Have been working on getting BT and BLE keyboards working on Pico 2 W.  It will pair and reconnect with both BT   and BLE keyboards.  BT needs more testing and there is 1 problem with the K380s BLE where it times out every 30 seconds on the Pico side due to a timer not stopping.  It reconnects on next keystroke but takes 3 seconds.  The original K3NG code compiled and ran (no display) on the Pico with few modifications required.  Plan is to port over the TFT, touch, expander, and GPS/Compass features to the original K3NG Keyer code base to run on the Pico 2 W.  Have to decide the best way to do that and test performance along the way.
+
 Jan 29
 * Rewrote the GPS data handling to simplify and add validation to manually entered grid square (Memory and Config file source). Applied concept of source where each validates its own data then calls process_gps() with its source ID.  The highest priority source that is not blank is chosen for the global grid square usage and display. The order is Memory->GPS->default grid from config file.  More complicated than the Declination version of this scheme.  Maybe in the future I will use the keyboard to collect the dec and grid directly and skip the memory storage step.
 * CTRL-Y cycles through common baud rates.  The config file has the default but uses of precompiled images need a way to change the baud rate for their chosen device.   
