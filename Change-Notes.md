@@ -6,6 +6,23 @@
 >https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki
 
 ____________________________________________
+Feb 13 2026
+* Added Pico 2 W support.  BT/BLE feature can be turned on and you can get keystrokes, but it is not fully integrated yet so it is off for now.  Ctrl, Alt and Shift modifier keys are not implemented yet.  The touch and graphics seem to be working as the ESP32 was. Using the same TFT_eSPI library. Compile and runs under Arduino IDE. I have not put a buzzer on the sidetone pin or tested any IO pins yet.  A new Pico2W board is arriving tomorrow without preinstalled header pins so I can install extended length header pins and then plug test lead and peripherals as normal.  CW performance is untested but the screen and terminal response is good.
+* Fixed a case where pressing Tune on screen blocked all touch buttons.
+* Fixed up ability to turn on and off each feature (BT keyboard, Touch, GPS, Compass, TFT) cleanly.  They intermixed to some degree before.
+* Numerous other small changes.  Running the 3.2" capacitive screen board with buttons in a task.
+* When the Pico 2W has BT Keyboard enabled, it stores the address of the last used keyboard (and BLE type) in EEPROM along with the rest of the settings. The BLE Keyboard reconnects fast, no PIN required.  When configured for BT, it required you push the keyboard pairing connection upon loss of connection, but it reconnects fast with no PIN after that.  There is still plenty work to do for the BT keyboard. You cannot switch between BT and BLE (library restriction) so you must choose then reboot.  A special Touch key will be assigned to switch BT modes.
+* Using a 3.5" Waveshare IL9488 TFT and XPT2046 touch controller.  The Pico 2 W board plugs into the socket pins on the back of the display unlike the EPS32 boards which have the CPU soldered on.  It took a long day to experimentally determine the touch cal parameters. The cal touch function returned wild numbers. The ESP32 Hoysond 3.5" TFT uses the XPT2046 also and its cal numbers are quite different.
+
+In the picture below the one on the left is the Pico with 3.5" 320x480 resistive touchscreen.  The one on the upper right is an ESP32 3.2" 240x320 TFT with capacitive touch screen.  The lower right is the ESP32 1.9" 170x320 TFT, no touch.  It is in a 3D printed case.
+
+<img width="1132" height="630" alt="image" src="https://github.com/user-attachments/assets/07de636a-16a0-4b13-af17-6353942f4ed9" />
+
+
+<img width="726" height="590" alt="image" src="https://github.com/user-attachments/assets/3b94f17a-b05c-465e-97c1-3106359157bc" />
+
+<img width="724" height="680" alt="image" src="https://github.com/user-attachments/assets/a45050d1-1030-4ebb-83ed-5df8083fd209" />
+
 
 Feb 7 2026
 * Reworked some minor parts of GPS update flagging, set system time when there is valid GPS time for future use.
