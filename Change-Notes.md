@@ -14,6 +14,11 @@ Feb 15, 2026
 * Pico: Default CPU speed is 150Mhz.  Can run at 176Mhz (Overclock). At 200Mhz Touch stops working. Probably have to adjust SPI bus speed lower.
 * All: Several small fixes, status row icon tweak.  There are GPS serial config for invert, pin numbers, Test Mode (no GPS), reads from memory NMEA test data.
 
+Now featuring a proper 320x480 resolution layout, GPS, compass, sidetone, and paddles working.
+
+<img width="602" height="376" alt="image" src="https://github.com/user-attachments/assets/8f1dc89a-226a-481b-9150-383d23bdc1f5" />
+
+
 Feb 13 2026
 * Added Pico 2 W support.  BT/BLE feature can be turned on and you can get keystrokes, but it is not fully integrated yet so it is off for now.  Ctrl, Alt and Shift modifier keys are not implemented yet.  The touch and graphics seem to be working as the ESP32 was. Using the same TFT_eSPI library. Compile and runs under Arduino IDE. I have not put a buzzer on the sidetone pin or tested any IO pins yet.  A new Pico2W board is arriving tomorrow without preinstalled header pins so I can install extended length header pins and then plug test lead and peripherals as normal.  CW performance is untested but the screen and terminal response is good.
 * Fixed a case where pressing Tune on screen blocked all touch buttons.
