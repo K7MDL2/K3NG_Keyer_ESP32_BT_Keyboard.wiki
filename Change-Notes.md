@@ -7,7 +7,8 @@
 
 ____________________________________________
 Feb 15, 2026
-* Pico: GPS and Compass now working.  Overall, this Pico build is just about working the same as a ESP32.  Have not tested CW performance yet. Sidetone buzzer working in test program, getting PIO pin errors in this program.
+* Pico: GPS and Compass now working.  Overall, this Pico build is just about working the same as a ESP32.  Performance is pretty good, I can detect the slightest delay every 1 sends, likely when the GPS is reading.  I want to put the GPS into a separate task.
+* Pico: Sidetone buzzer working, needed to move to the RP2350B GPIO 42, GPIO 18 had PIO errors.  Was also missing several tone/noTone calls from previous mass edit errors. Now Fixed.
 * Pico: BT Keyboard working better with modifier keys, was crashing when running in a task, now fixed. Running the BT in a task by default, lets the system run whether or not there is a keyboard, lets it reconnect without rebooting (needs more work on this).
 * Pico: Tested on a Waveshare RP2350B W Plus  board on the same Waveshare 3.5" display.  Works fine.  This one I have extended pins so I can connect paddles, compass (i2 bus 0) and GPS (Serial2).  
 * Pico: Default CPU speed is 150Mhz.  Can run at 176Mhz (Overclock). At 200Mhz Touch stops working. Probably have to adjust SPI bus speed lower.
