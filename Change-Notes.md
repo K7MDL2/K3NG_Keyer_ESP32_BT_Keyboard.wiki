@@ -6,6 +6,13 @@
 >https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki
 
 ____________________________________________
+Feb 15, 2026
+* Pico: GPS and Compass now working.  Overall, this Pico build is just about working the same as a ESP32.  Have not tested CW performance yet. Sidetone buzzer working in test program, getting PIO pin errors in this program.
+* Pico: BT Keyboard working better with modifier keys, was crashing when running in a task, now fixed. Running the BT in a task by default, lets the system run whether or not there is a keyboard, lets it reconnect without rebooting (needs more work on this).
+* Pico: Tested on a Waveshare RP2350B W Plus  board on the same Waveshare 3.5" display.  Works fine.  This one I have extended pins so I can connect paddles, compass (i2 bus 0) and GPS (Serial2).  
+* Pico: Default CPU speed is 150Mhz.  Can run at 176Mhz (Overclock). At 200Mhz Touch stops working. Probably have to adjust SPI bus speed lower.
+* All: Several small fixes, status row icon tweak.  There are GPS serial config for invert, pin numbers, Test Mode (no GPS), reads from memory NMEA test data.
+
 Feb 13 2026
 * Added Pico 2 W support.  BT/BLE feature can be turned on and you can get keystrokes, but it is not fully integrated yet so it is off for now.  Ctrl, Alt and Shift modifier keys are not implemented yet.  The touch and graphics seem to be working as the ESP32 was. Using the same TFT_eSPI library. Compile and runs under Arduino IDE. I have not put a buzzer on the sidetone pin or tested any IO pins yet.  A new Pico2W board is arriving tomorrow without preinstalled header pins so I can install extended length header pins and then plug test lead and peripherals as normal.  CW performance is untested but the screen and terminal response is good.
 * Fixed a case where pressing Tune on screen blocked all touch buttons.
