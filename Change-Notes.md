@@ -7,7 +7,7 @@
 
 ____________________________________________
 
-Feb 15, 2026
+Feb 16, 2026
 * New setting USE_KEY_PIN_INTERRUPTS.  It is automatically applied when FEATURE_MCP23017_EXPANDER is active. Separates Key/Paddle Pin interrupts functionality from a specific hardware platform.  When on, key state requests read a variable set by the interrupts. When off, uses direct pin polling.
 * Moved all sidetone and beep/boop calls (tone(), noTone() and direct pin access) to common functions s_tone() and s_noTone() where hardware platform and OPTION_SIDETONE_DIGITAL_OUTPUT_NO_SQUARE_WAVE is accounted for in a central place.  Easier to add optional tone methods like sinewave output.
 * Block compass and GPS while in TX to preserve CW dit/dah timing.  
