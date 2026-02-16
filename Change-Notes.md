@@ -6,6 +6,13 @@
 >https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki
 
 ____________________________________________
+
+Feb 15, 2026
+* New setting USE_KEY_PIN_INTERRUPTS.  It is automatically applied when FEATURE_MCP23017_EXPANDER is active. Separates Key/Paddle Pin interrupts functionality from a specific hardware platform.  When on, key state requests read a variable set by the interrupts. When off, uses direct pin polling.
+* Moved all sidetone and beep/boop calls (tone(), noTone() and direct pin access) to common functions s_tone() and s_noTone() where hardware platform and OPTION_SIDETONE_DIGITAL_OUTPUT_NO_SQUARE_WAVE is accounted for in a central place.  Easier to add optional tone methods like sinewave output.
+* Block compass and GPS while in TX to preserve CW dit/dah timing.  
+* Pico: Add support for MCP23107 module.  When active, Port A0 and A1 are the paddles, A2 is the straight key.  An interrupt on a single pin is issued if those pins change, the entire Port state is read and the pin state variables are set. Same as the ESP32 except using standard Arduino functions.
+
 Feb 15, 2026
 * Pico: GPS and Compass now working.  Overall, this Pico build is just about working the same as a ESP32.  Performance is pretty good, I can detect the slightest delay every 1 sends, likely when the GPS is reading.  I want to put the GPS into a separate task.
 * Pico: Sidetone buzzer working, needed to move to the RP2350B GPIO 42, GPIO 18 had PIO errors.  Was also missing several tone/noTone calls from previous mass edit errors. Now Fixed.
