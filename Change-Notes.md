@@ -7,6 +7,16 @@
 
 ____________________________________________
 
+Feb 17, 2026
+* Fix beep-boop timing.
+* Resized hi-res screen single row buttons from 60x60 to 86x86 with larger button font.
+* Resized hi-res screens with larger CW text box font and 3 fewer rows.
+* Added #define BUTTON_ROWS 2 which limits the number of button rows stating from row 1.  This is ignored when TOUCH_BUTTON_16 is enabled.  The next step is to create a config with 16 button slots and you can assign the 16 predefined buttons in any order.  If you only want to cycle through 2 rows of 4 buttons, make sure your top 8 buttons are listed in the first 8 slots.
+
+Here is a 320x480 screen with 3 rows and larger fonts and buttons.
+
+<img width="604" height="404" alt="image" src="https://github.com/user-attachments/assets/0ceb6419-d7d3-4df0-a1a5-30c122869ac2" />
+
 Feb 16, 2026
 * New setting USE_KEY_PIN_INTERRUPTS.  It is automatically applied when FEATURE_MCP23017_EXPANDER is active. Separates Key/Paddle Pin interrupts functionality from a specific hardware platform.  When on, key state requests read a variable set by the interrupts. When off, uses direct pin polling.
 * Moved all sidetone and beep/boop calls (tone(), noTone() and direct pin access) to common functions s_tone() and s_noTone() where hardware platform and OPTION_SIDETONE_DIGITAL_OUTPUT_NO_SQUARE_WAVE is accounted for in a central place.  Easier to add optional tone methods like sinewave output.
