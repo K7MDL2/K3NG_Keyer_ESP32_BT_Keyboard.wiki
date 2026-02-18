@@ -2,6 +2,8 @@ You may need to calibrate the touch points for your chosen screen.
 
 I used the below advice and program to set numbers used in this project for the Hoysond 3.5" display. There is no lvgl in my project but the commands are the same below.   The numbers I have may or may not work for you.   For my DIYMALLS 3.2" capacitive touchscreen I did not have to calibrate.
 
+Note: The Pico TFT touchscreen I used (ILI9488 with XPT2046 touch controller) gave me wild numbers when IO ran the XXPT2046 cal function.  I experimentally determined the numbers and load them at startup.  You may need to teak them if the cal is off on your own display.
+
 ________________________
 
 From https://github.com/Bodmer/TFT_eSPI/discussions/2293
