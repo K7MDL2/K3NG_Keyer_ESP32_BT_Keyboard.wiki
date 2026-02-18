@@ -18,6 +18,7 @@ Prosign related features are not enabled now.
     CTRL-G           Bug
     CTRL-H           Toggle Hell Mode On/Off              (requires FEATURE_HELL - not enabled)
     CTRL-I           TX enable / disable
+    CTRL-L           Toggle TFT Backlight Timeout if FEATURE_LCD_BACKLIGHT_AUTO_DIM enabled.
     CTRL-M           Set Farnsworth Speed (0 = disabled)  (requires FEATURE_FARNSWORTH - enabled)
     CTRL-N           Paddle Reverse
     CTRL-O           Toggle Sidetone On/Off  
@@ -51,7 +52,6 @@ Prosign related features are not enabled now.
     SCROLL LOCK      Prosign Next Two Characters (not enabled, no BT key exists on K380 or i8+ keyboards)
     SHIFT-BACKSPACE  Decrement serial number
     SHIFT-F1, F2...  Program Memory 1, 2...
-    ALT-L            Toggle TFT Backlight Timeout if FEATURE_LCD_BACKLIGHT_AUTO_DIM enabled. BACKLIGHT_TIMEOUT defaults to 60 sec.
     ALT-F1, F2...    Repeat Memory 1, 2...
     TAB              Pause Sending Immediately
     UP ARROW         Increase WPM    
