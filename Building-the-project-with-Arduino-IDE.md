@@ -1,6 +1,10 @@
 You can build this project with Arduino IDE (2.3.7) and it will work on all models I tested with the following limitations:
 
-* When built in the Arduino IDE or CLI, there is 1 BT keyboard known to work, the Rii i8+, which has BLE capability.  Some versions appear to have dropped the BT capability. You do not need to pair it each time you boot up to connect which is nice, but it does not reconnect on loss of connection, you have to reboot the CPU.  If you do not need a BT keyboard, you can turn the BT Feature OFF and speed up bootup time.  There is no harm in leaving BT feature turned on (default) even if you do not use a BT keyboard today just takes several seconds at startup while it searches for a BT keyboard.
+For Pico: 
+Arduino IDE works fine.  Both BT classic and BLE keyboards work.  BLE will reconnect automatically. BT Classic requires the keyboard pairing button be pressed on connection but no pin code is required and it is decently fast.  Hopefully this can be fixed.
+
+For ESP32:
+* When built in the Arduino IDE or CLI, there is 1 BT keyboard known to work, the Rii i8+, which has BLE capability.  Some versions of the keyboard model appear to have dropped the BT capability. You do not need to pair it each time you boot up to connect which is nice, but it does not reconnect on loss of connection, you have to reboot the CPU.  If you do not need a BT keyboard, you can turn the BT Feature OFF and speed up bootup time.  There is no harm in leaving BT feature turned on (default) even if you do not use a BT keyboard today just takes several seconds at startup while it searches for a BT keyboard.
 
 You will need to copy and edit some library files, procedure is below.
 
@@ -13,6 +17,8 @@ For Arduino IDE you should have the ESP32 package, currently at 3.3.6, which you
 The current v2.3.7 IDE has a problem downloading the large ESP32 package and times out.  This has been fixed by Arduino and should show up in the next IDE update.  Until then then you can use an earlier version IDE, or, manually install it by copying it from the Espressif ESP32 Github releases and copying it into the right place.  Since the fix should be coming soon enough, I am not going to document the manual work-around here but it is documented by Espressif.
 
 In ESP-IDF non-Espressif hosted libraries are included the 'component' folders which are included in this repo and is parallel to the 'main' folder.  
+
+Note: ESP32 compiled under ESP-IDF uses the component library.  ESP32 and PICO compiled under Arduino use the standard Arduino Documents/Arduino/libraries path.
 
 The library (aka component) TFT_eSPI is from my fork at https://github.com/K7MDL2/TFT_eSPI which has minor changes mostly around the User_Setup related files and is otherwise unchanged from the Arduino library download.
 
