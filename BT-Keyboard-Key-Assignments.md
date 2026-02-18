@@ -4,13 +4,11 @@ The K380 and Rii i8+ do not have all the keys a fullsize keyboard has.
 
 For the keyboard list below,
 
-The Rii is missing SCROLL-LOCK, INSERT
+The Rii i8+ is missing SCROLL-LOCK, INSERT
 
 The K380 is missing HOME, END, PgUP, PgDN, SCROLL-LOCK
 
 Prosign related features are not enabled now.
-
-Over time I will likely tweak a few keys to suit our local user group feedback.   One I am looking to add immediately is the ability to stop sending a memory that is playing using the ESC key.  Also pause memory play with the TAB.
 
     CTRL-A           Iambic A
     CTRL-B           Iambic B
@@ -28,6 +26,7 @@ Over time I will likely tweak a few keys to suit our local user group feedback. 
     CTRL-U           Manual PTT Toggle
     CTRL-W           Set WPM
     CTRL-Y           Cycle though GPS serial baud rate.  Choices are 4800, 9600, 38400, 57600, 115200.
+    CTRL-Z           Toggle Autospace
     CTRL-F1          Switch to TX #1  
     CTRL-F2          Switch to TX #2 (number of transmitters depends on #define MAX_TX_PORTS value)
     CTRL-F3          Switch to TX #3
@@ -40,11 +39,11 @@ Over time I will likely tweak a few keys to suit our local user group feedback. 
     CTRL-F11         Enter grid square between 4-8 digits, or none to clear
     CTRL-F12         Enter Declination for compass feature.  Display is formatted for 3.2 digits but uses what you entered
     END              Send serial number no increment
-    ESC              Stop sending and clear buffer
+    ESC              Stop sending and clear buffer, display screen
     F1, F2, F3..     Play memory 1, 2, 3...
-    DOWN ARROW       Decrease WPM
     HOME             Reset timing settings
     INSERT           Send serial number and increment
+    DELETE           Delete last character from CW send buffer if not sent yet
     LEFT ARROW       Decrease Dah to Dit Ratio
     PGDN             Decrease Sidetone Frequency
     PGUP             Increase Sidetone Frequency
@@ -52,8 +51,10 @@ Over time I will likely tweak a few keys to suit our local user group feedback. 
     SCROLL LOCK      Prosign Next Two Characters (not enabled, no BT key exists on K380 or i8+ keyboards)
     SHIFT-BACKSPACE  Decrement serial number
     SHIFT-F1, F2...  Program Memory 1, 2...
+    ALT-L            Toggle TFT Backlight Timeout if FEATURE_LCD_BACKLIGHT_AUTO_DIM enabled. BACKLIGHT_TIMEOUT defaults to 60 sec.
     ALT-F1, F2...    Repeat Memory 1, 2...
     TAB              Pause Sending Immediately
     UP ARROW         Increase WPM    
+    DOWN ARROW       Decrease WPM
 
 
