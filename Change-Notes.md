@@ -8,6 +8,11 @@
 ____________________________________________
 
 Feb 17, 2026
+
+* FEATURE_LCD_BACKLIGHT_AUTO_DIM is turned on.   keyer_power_led pin set to 0 (disabled).
+* New setting BACKLIGHT_TIMEOUT set to 360 sec.  Turns off the backlight GPIO pin as set in TFT_eSPI config.
+* Ctrl-L and Long Press of Sidetone button now enable/disables backlight timeout feature, if it is on and is stored in EEPROM settings.  A message is posted on the display with each change.
+* Updated BT Keyboard Keys Wiki page for Ctrl-L and a couple missing keys
 * Fix beep-boop timing.
 * Resized hi-res screen single row buttons from 60x60 to 86x86 with larger button font.
 * Resized hi-res screens with larger CW text box font and 3 fewer rows.
