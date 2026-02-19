@@ -1,17 +1,28 @@
-Updated: Nov 29, 2025 
+Updated: Feb 18, 2026
 
-I have tested with 5 CPU modules, 4 with onboard TFT graphics displays.  They are described below.   The M5Stack Core2 display is not working yet.
+I have tested with 5 ESP32-WROOM32 CPU modules, 4 with onboard TFT graphics displays.  They are described below.   The M5Stack Core2 display is not working yet.  
+
+I have also tested with a Pico 2W plugged into a 3.5" TFT module.  
+
+These all work the same with some BT connection behavior differences, and of course, screen size layout changes.
 
 In keyer_features_and_options_esp32_dev.h file you choose the display to match.  I also support the legacy 4x20 "text" LCD display using the PCF8574 I2C port expander.
 
-    //#define DISPLAY_TYPE NO_DISPLAY  // for headless usage
-    //#define DISPLAY_TYPE TEXT_I2C_4x20_LCD
-    //#define DISPLAY_TYPE TFT_1_9_IDEASPARK_LCD   // 170x320
-    #define DISPLAY_TYPE TFT_3_2_DIYMALLS_LCD  // 240x320
-    //#define DISPLAY_TYPE M5STACK_CORE2_LCD  // not working yet
-    //#define DISPLAY_TYPE TFT_HOSYOND_320x480_LCD  // 320x480 
-    //#define DISPLAY_TYPE TFT_320x480_CAP_LCD  // Sparkle or DIYMalls 3.5" ST7796 320x480 with GT911 capacitive touch
-
+For ESP32
+````
+//#define DISPLAY_TYPE NO_DISPLAY  // for headless usage
+//#define DISPLAY_TYPE TEXT_I2C_4x20_LCD
+//#define DISPLAY_TYPE TFT_1_9_IDEASPARK_LCD   // 170x320
+#define DISPLAY_TYPE TFT_3_2_DIYMALLS_LCD  // 240x320
+//#define DISPLAY_TYPE M5STACK_CORE2_LCD  // not working yet
+//#define DISPLAY_TYPE TFT_HOSYOND_320x480_LCD  // 320x480 
+//#define DISPLAY_TYPE TFT_320x480_CAP_LCD  // Sparkle or DIYMalls 3.5" ST7796 320x480 with GT911 capacitive touch
+````
+For Pico
+````
+#define DISPLAY_TYPE NO_DISPLAY  // for headless usage
+#define DISPLAY_TYPE TFT_PICO_320x480_RES_LCD  // 3.5" 320x480 Waveshare with XPT2046 resistive Touch controller, IL:9488 display, usng TFT_eSPI lib
+````
 
 **********************************
 ### ESP32-WROOM32 CPU module.  Separate 4-line x 20-char LCD Display with PCF8572 I2C to parallel converter
@@ -62,5 +73,23 @@ https://www.amazon.com/DIYmalls-ESP-WROOM-32-Capacitive-ESP32-3248S035_C-Develop
 
 <img width="700" height="598" alt="image" src="https://github.com/user-attachments/assets/ef2ce994-12d1-43c2-be43-208f3e333225" />
 
+**********************************
+
+### Waveshare 3.5" Resistive Touch Display Module for Pico (No CPU)
+
+Waveshare 3.5 inch LCD Touch Display for Raspberry Pi Pico 480×320 Touchscreen 65K Colors IPS Display SPI Interface
+
+<img width="574" height="552" alt="image" src="https://github.com/user-attachments/assets/b80b4f53-0a1d-4d5c-9854-a7e9f26ec4da" />
+
+<img width="721" height="542" alt="image" src="https://github.com/user-attachments/assets/17aa97f9-dfb6-4e97-a7d1-61b5d9e43b1f" />
+
+https://www.amazon.com/dp/B0953BL9WK
 
 
+### Pico2 W CPU Module
+
+I used 2 modules, the standard Raspberry Pi Pico 2 W (RP02350A) and the Waveshare RP2350B-Plus-W board which has more IO if needed.
+
+https://www.amazon.com/dp/B0FK9PVBZJ
+
+<img width="549" height="431" alt="image" src="https://github.com/user-attachments/assets/3b599a87-2e1d-4d5f-9c3e-ed07e8ad12f5" />
