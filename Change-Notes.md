@@ -7,6 +7,10 @@
 
 ____________________________________________
 
+Feb 18, 2026
+* Added user assignable buttons.  Used in combination with BUTTON_ROWS you can assign specific buttons to the first few rows and limit the rows to 1-4 as desired. Each row has 4 assignable buttons.  Some users have 2 rows (thus 8 buttons).  With Toouch_16 setting enabled, there is only 1 row of 16 so BUTTON_ROWS setting does not apply, but the button order still does.
+* Added new Wiki page about assigning the buttons. https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki/Touch-Button-Assignment
+
 Feb 17, 2026
 * Added Pico2W and TFT hardware info to the CPU Module Wiki Page
 * FEATURE_LCD_BACKLIGHT_AUTO_DIM is turned on.   keyer_power_led pin set to 0 (disabled).
