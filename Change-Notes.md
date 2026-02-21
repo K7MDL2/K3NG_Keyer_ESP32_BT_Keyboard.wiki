@@ -7,8 +7,15 @@
 
 ____________________________________________
 
+Feb 20, 2026
+* Lots of internal work, mostly for Pico. Reworked tasks to select to run on Core 0 or 1 in most cases (ESP32 & PICO). 
+* Pico: Most changes are for Pico trying to get the BT keyboard working right.  Mostly there now, especially for the Rii i8+ BLE keyboard. The K380s still has lockups writing keys to TLV (aka flash storage area) but after a few reboots it occasionally works.  Once it does you can disconnect and reconnect as long as you do not reboot.  I think the TLV is left in a dirty state force a few pairing efforts to clean it up.
+* Pico: Using Setup1() and Loop1() to run BT keyboard and a GPS Task on Core 1. Added New USE_CORE1 setting to move select tasks like BT keyboard and GPS to Core 1.  This helps avoid interruptions while scanning to connect and reconnect in the background. Not perfect yet, seems to eventually time out if no connection made and hang things.  Once connected seems solid.
+* All EEPROM reads and writes now call central functions to handle .begin(), .commit() and .end().  This is an initial effort to prevent multiple tasks from hitting EEPROM at the same time and was part of the troubleshooting for the Pico TLV hangs.  Generally config_dirty=1 takes care of it but there are exceptions.
+* Running touch in a task seems to work well for the GT911 i2c controller.  It does not work for the XPT2046 controller, possibly because it is sharing a SPI bus and TFT_eSPI library, even when on the same core.
+
 Feb 18, 2026
-* Added user assignable buttons.  Used in combination with BUTTON_ROWS you can assign specific buttons to the first few rows and limit the rows to 1-4 as desired. Each row has 4 assignable buttons.  Some users have 2 rows (thus 8 buttons).  With Toouch_16 setting enabled, there is only 1 row of 16 so BUTTON_ROWS setting does not apply, but the button order still does.
+* Added user assignable buttons.  Used in combination with BUTTON_ROWS you can assign specific buttons to the first few rows and limit the rows to 1-4 as desired. Each row has 4 assignable buttons.  Some users have 2 rows (thus 8 buttons).  With TOUCH_16 setting enabled, there is only 1 row of 16 so BUTTON_ROWS setting does not apply, but the button order still does.
 * Added new Wiki page about assigning the buttons. https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki/Touch-Button-Assignment
 
 Feb 17, 2026
