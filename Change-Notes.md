@@ -7,6 +7,19 @@
 
 ____________________________________________
 
+Feb 24, 2026
+* Field Test required!  See below changes to discover why.  This build is quite different than before.  If you have crashes, please open a bug with your serial terminal content observations.
+* Changed button touch timing to allow longer times for short press, and wider dead band between the short and long press to help avoid unintended long press events.
+* Continued rework to get each task type to run cleanly, on either Core 0 or Core 1.  Main loop is set for Core 0.  All can run in the main loop if you turn off the tasks.  Finally got the Pico BLE to run well in or out of a task, on either core.  There is a priority counter at startup to sequence the task startups to deal with some inter-process dependencies.
+* The feature config and the precompiled images are all running most features in a task.  GPS, BT, and GT911 i2c touch controller are configured to run on Core1.  This will need some field testing to see how reliable it is.  Perf is good here.  Some advantages of running BT and GPS are they can run independently so BT connect events no longer hold up other processes.  GPS time runs uninterrupted during BT scan and connect and during TX.  I have task priorities also set to my best guess.  All this runs while doing 50WPM setting with no interruptions.
+* With tasks enabled for BT, it can now scan and connect in the background.  Before it was only 1 cycle at bootup for keyboards requiring pairing.  
+* ESP32: There is a new #define SCAN_ONCE that forces a single bootup BT scan like it was before now running in tasks.
+* ESP32: The K380, once paired, reconnects fast in session, and after reboots when you touch a key.  The K380s requires a PIN code at each connection.
+* Pico: The K380 requires pairing each boot but no PIN required so it is decently fast.  The K380s BLE once paired, reconnects automatically in session at bootup once you touch a key.
+* Pico: There is a quirk for the K380s initial pairing.  The pairing info is stored in the app image so each time a new image is uploaded, it may affect the content.  This usually means you have to pair and reboots up to 3 or 4 times as each stage or 2 per boot sorts out the storage (my working theory).  Once initially paired it seems stable and clean.
+* Pico: To pair a new keyboard, while the keyer is running, hold the BOOT button down for a long time.  On the terminal only today, you will see the pairing code.  The pairing message is not displaying on screen right now when running in tasks.  The connect message always works for some reason.  A serial terminal is recommended for these actions until this is sorted out.
+* Pico: Fixed missing modifier keys.  Now CTRL, ALT, SHIFT, and META work same as the ESP32.
+
 Feb 20, 2026
 * Lots of internal work, mostly for Pico. Reworked tasks to select to run on Core 0 or 1 in most cases (ESP32 & PICO). 
 * Pico: Most changes are for Pico trying to get the BT keyboard working right.  Mostly there now, especially for the Rii i8+ BLE keyboard. The K380s still has lockups writing keys to TLV (aka flash storage area) but after a few reboots it occasionally works.  Once it does you can disconnect and reconnect as long as you do not reboot.  I think the TLV is left in a dirty state forcing a few pairing efforts to clean it up.
