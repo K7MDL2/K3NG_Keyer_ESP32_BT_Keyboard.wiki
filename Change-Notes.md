@@ -7,6 +7,10 @@
 
 ____________________________________________
 
+Feb 26, 2026
+* Pico: Fixed missing Lost Connection message.  
+* ESP32: Fixed errant return in check_BT_keyboard() that caused crashes on modifier keys.
+
 Feb 24, 2026
 * Field Test required!  See below changes to discover why.  This build is quite different than before.  If you have crashes, please open a bug with your serial terminal content observations.
 * Changed button touch timing to allow longer times for short press, and wider dead band between the short and long press to help avoid unintended long press events.
