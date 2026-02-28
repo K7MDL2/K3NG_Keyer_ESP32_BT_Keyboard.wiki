@@ -7,9 +7,16 @@
 
 ____________________________________________
 
+Feb 27, 2026
+* ESP32: Removed need for PIN code for BLE keyboards. Still have to push the K380s BLE keyboard Pair button to reconnect, but it is faster and easier now.  The K380 still needs a PIN code (for now), and once paired it will reconnect after any disconnect, in session or reboot.
+* ESP32: Re-enabled Scanning in the background (SCAN_ONCE is OFF).  Same as the Pico now.  It is scanning nearly continuously until connected.
+* ESP32: Turned Main Loop Task back on by default.  Turned i2c Compass off by default. Touch, BT, Main and GS are running in tasks now by default.  Main on Core 0, the rest on Core 1.  Nearly the same on the Pico.
+* Did you know?  On the ESP32 (Pico not tested) you can have 2 BT keyboards connected at the same time.  I have the K380 and K380s connected.
+* Can unpair pressing the BOOT button on the Pico.  Need a way to do that on the ESP32.  Might make PIN code a compile-time option.
+
 Feb 26, 2026
 * Pico: Fixed missing Lost Connection message.  
-* ESP32: Fixed errant return in check_BT_keyboard() that caused crashes on modifier keys.
+* ESP32: Fixed crash in check_BT_keyboard() when a modifier key was pressed before any other key while running in a task.
 
 Feb 24, 2026
 * Field Test required!  See below changes to discover why.  This build is quite different than before.  If you have crashes, please open a bug with your serial terminal content observations.
