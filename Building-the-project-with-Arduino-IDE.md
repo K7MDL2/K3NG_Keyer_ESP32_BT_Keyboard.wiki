@@ -1,10 +1,12 @@
 You can build this project with Arduino IDE (2.3.7) and it will work on all models I tested with the following limitations:
 
 For Pico: 
-Arduino IDE works fine.  Both BT classic and BLE keyboards work.  BLE will reconnect automatically. BT Classic requires the keyboard pairing button be pressed on connection but no pin code is required and it is decently fast.  Hopefully this can be fixed.
+Arduino IDE works fine.  Both BT classic and BLE keyboards work.  BLE will reconnect automatically. BT Classic requires the keyboard pairing button be pressed on connection, but no pin code is required and it is decently fast.  Hopefully this can be fixed.  The USE_BLE define set BLE or BT.  Pico can only do one or the other (today).  
 
 For ESP32:
-* When built in the Arduino IDE or CLI, there is 1 BT keyboard known to work, the Rii i8+, which has BLE capability.  Some versions of the keyboard model appear to have dropped the BT capability. You do not need to pair it each time you boot up to connect which is nice, but it does not reconnect on loss of connection, you have to reboot the CPU.  If you do not need a BT keyboard, you can turn the BT Feature OFF and speed up bootup time.  There is no harm in leaving BT feature turned on (default) even if you do not use a BT keyboard today just takes several seconds at startup while it searches for a BT keyboard.
+* When built in the Arduino IDE or CLI, there is 1 BT keyboard known to work, the Rii i8+, which has BLE capability.  Some versions of the keyboard model appear to have dropped the BT capability. You do not need to pair it each time you boot up to connect which is nice, but it does not reconnect on loss of connection, you have to reboot the CPU.  If you do not need a BT keyboard, you can turn the BT Feature OFF and speed up bootup time.  There is no harm in leaving BT feature turned on (default) even if you do not use a BT keyboard today just takes several seconds at startup while it searches for a BT keyboard.  The ESP32 will connect to either BT or BLE.  It is possible to have both connected at the same time.
+
+For the Pico and ESP32, There is no need to modify the keyer_hardware.h file, I use board package variables to detect the platform in use.  I have both ESP-IDF on the ESP32 and Arduino IDE up with the Pico and can compile the same source at the same time, they do not intermix.  The main.ino stub is used by Arduino and ignored by ESP-IDF.   You should be able to have 2 instances of Arduino IDE up, one for each platform and compile those at the same time also.
 
 You will need to copy and edit some library files, procedure is below.
 
