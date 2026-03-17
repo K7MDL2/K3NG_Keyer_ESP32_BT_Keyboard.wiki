@@ -1,4 +1,4 @@
-You can build this project with Arduino IDE (2.3.7) and it will work on all models I tested with the following limitations:
+You can build this project with Arduino IDE (2.3.8) and it will work on all models I tested with the following limitations:
 
 For Pico: 
 Arduino IDE works fine.  Both BT classic and BLE keyboards work.  BLE will reconnect automatically. BT Classic requires the keyboard pairing button be pressed on connection, but no pin code is required and it is decently fast.  Hopefully this can be fixed.  The USE_BLE define set BLE or BT.  Pico can only do one or the other (today).  
@@ -12,11 +12,11 @@ You will need to copy and edit some library files, procedure is below.
 
 ### Some context: The ESP-IDF environment 
 
-I use ESP-IDF for all development which gives me complete control, I can alter the source for the libraries easily which helps debugging. I also get fine grained control of debug info.  As of Jan 31, 2026, I am using Visual Studio Code with the ESP-IDF extension and ESP-IDF V5.5.2. I also use Arduino-esp32 library, currently at 3.3.6.  Under ESP-IDF the i8+, K380s and K380 keyboards all work, except the BLE keyboards (K380s and i8+) do not reconnect for some reason.  The K380 is seamless.  Under Arduino only the i8+ works as mentioned above.
+I use ESP-IDF for all development which gives me complete control, I can alter the source for the libraries easily which helps debugging. I also get fine grained control of debug info.  As of Jan 31, 2026, I am using Visual Studio Code with the ESP-IDF extension and ESP-IDF V5.5.2. I also use Arduino-esp32 library 3.3.6.  Under ESP-IDF the i8+, K380s and K380 keyboards all work, except the BLE keyboards (K380s and i8+) do not reconnect for some reason.  The K380 is seamless.  Under Arduino only the i8+ works as mentioned above.
 
-For Arduino IDE you should have the ESP32 package, currently at 3.3.6, which you would normally download using the Arduino Board Manager as ESP32 (v3.3.6).  
+For Arduino IDE (2.3.8+) you load the ESP32 board package, 3.3.6 using the Arduino Board Manager as ESP32 (v3.3.6).  3.3.7 broke BT for me.
 
-The current v2.3.7 IDE has a problem downloading the large ESP32 package and times out.  This has been fixed by Arduino and should show up in the next IDE update.  Until then then you can use an earlier version IDE, or, manually install it by copying it from the Espressif ESP32 Github releases and copying it into the right place.  Since the fix should be coming soon enough, I am not going to document the manual work-around here but it is documented by Espressif.
+The IDE v2.3.7 IDE has a problem downloading the large ESP32 package and times out.  This has been fixed in IDE 2.3.8.
 
 In ESP-IDF non-Espressif hosted libraries are included the 'component' folders which are included in this repo and is parallel to the 'main' folder.  
 
@@ -112,13 +112,13 @@ The text below shows what the final result looks like.
     https://espressif.github.io/arduino-esp32/package_esp32_index.json
     https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
 
-5. Install esp32 by Espressif System board package.  I tested with 3.3.4.  3.3.5 failed to install for me.  It worked on a clean system.
+5. Install esp32 by Espressif System board package.  I am using 3.3.6.
 
-6. In the Arduino IDE Tools menu I use these settings for all boards.  The 1.9" is actually a 16MB board, the rest are 4MB.  Note the partion Type is set to 'Huge APP'.
+6. In the Arduino IDE Tools menu I use these settings for all boards.  The 1.9" is actually a 16MB board, the rest are 4MB.  Note the partition Type is set to 'Huge APP'.
 
 <img width="366" height="504" alt="image" src="https://github.com/user-attachments/assets/5d9159d3-af2e-415b-bc31-7f3a84722e04" />
 
-7. Choose one of the display types by uncommenting it.  This is inteh keyer_features_and_options_esp32_dev.h file.  Note the M5Stack is not working yet.
+7. Choose one of the display types by uncommenting it.  This is in the keyer_features_and_options_esp32_dev.h file.  Note the M5Stack is not working yet.
  
 <img width="1343" height="280" alt="image" src="https://github.com/user-attachments/assets/f71366d5-4f47-45de-ac39-64442d46ebbf" />
 
