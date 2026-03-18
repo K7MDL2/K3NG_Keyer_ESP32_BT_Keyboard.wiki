@@ -7,6 +7,12 @@
 
 ____________________________________________
 
+Mar 18, 2026
+* ESP32/Pico: No feature changes, removed event queue and replaced simple variable due to Pico required changes.
+* Pico: Removed all tasks as FreeRTOS is not compatible with the BT stack.  Still can use setup1/Loop1 though.  Only GPS is setup to run on Core1 when USE_CORE1 is set for now.  Removed delays that impacted keyer dot-dash timing.  
+* Pico: Arduino-pico update contains many improvements for BT.  No discnnects, no overlapping scans, paring seems to work proper on 1st try now.  Early tests show BLE works good now with quick reconnects.  BT Classic still needs pairing after disconnects but requires no PIN and stays connected now.  Longer term testing required to verify.
+* Pico Display Cal: For unknown reason, the 3.5" XPT-2046 based touch screen cal data changed.  It now matches the same values used on the ESP32 Hoysond resistive screen, same touch controller.  New UF2 image file posted, dated 3/18/2026.
+
 Feb 27, 2026
 * ESP32: Removed need for PIN code for BLE keyboards. Still have to push the K380s BLE keyboard Pair button to reconnect, but it is faster and easier now.  The K380 still needs a PIN code (for now), and once paired it will reconnect after any disconnect, in session or reboot.
 * ESP32: Re-enabled Scanning in the background (SCAN_ONCE is OFF).  Same as the Pico now.  It is scanning nearly continuously until connected.
