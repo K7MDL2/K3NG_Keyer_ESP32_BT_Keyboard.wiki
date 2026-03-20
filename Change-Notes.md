@@ -7,6 +7,14 @@
 
 ____________________________________________
 
+Mar 19, 2026
+* Pico: Better BT keyboard connect/lost status on screen.
+* Pico: Added SCAN_ONCE for Pico.  ESP32 already has it.
+* Pico: Added USE_CONNECT_ON_CORE1 so BT can connect in the background without FreeRTOS.  Teh only other workload on Core1 is GPS when USE_CORE1 is set.  GPS time updates are blocked if there is a keyboard scan.  When USE_CORE1 is off, GPS is only blocked while PTT is active to preserve best possible CW dit-dah timing.
+* Pico: If USE_CORE1 & &USE_CONNECT_ON_CORE1 then GPS is run on Core 1.  If BT is scanning (blocking for 5 sec each scan) GPS is also called for an update between scans.
+* Pico: added free memory print every 5 minutes to check for issues on long term runs.
+* The BLE keyboard is working really good now and now pairs, connects and reconnects quickly in the background. All normal functions work right from bootup.  BT Classic is also good except for the need to pair after any disconnect.
+
 Mar 18, 2026
 * ESP32/Pico: No feature changes, removed event queue and replaced simple variable due to Pico required changes.
 * Pico: Removed all tasks as FreeRTOS is not compatible with the BT stack.  Still can use setup1/Loop1 though.  Only GPS is setup to run on Core1 when USE_CORE1 is set for now.  Removed delays that impacted keyer dot-dash timing.  
