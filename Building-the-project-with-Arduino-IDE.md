@@ -92,7 +92,7 @@ The text below shows what the final result looks like.
        #include <User_Setups/User_Setup_DIYMalls_240x320.h>
     #elif (DISPLAY_TYPE == M5STACK_CORE2_LCD || CONFIG_DISPLAY_TYPE == M5STACK_CORE2_LCD)
        //#define FEATURE_M5STACK_CORE2     // K7MDL version on ESP32-WROOM with onboard 3.2" DIYMalls ST7789 240x320 color LCD graphics display, uses SPI bus     
-       #include <User_Setups\User_Setup_M5Stack_Core2.h>
+       #include <User_Setups/User_Setup_M5Stack_Core2.h>
     #elif (DISPLAY_TYPE == TFT_HOSYOND_320x480_LCD || CONFIG_DISPLAY_TYPE == TFT_HOSYOND_320x480_LCD)
        //#define FEATURE_TFT_HOSYOND_320x480_LCD     // K7MDL version on ESP32-WROOM with onboard 3.2" DIYMalls ST7789 240x320 color LCD graphics display,         uses SPI bus     
       #include <User_Setups/User_Setup_Hosyond_320x480.h>
