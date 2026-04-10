@@ -26,7 +26,8 @@ The library (aka component) TFT_eSPI is from my fork at https://github.com/K7MDL
 
 I use these external libraries.  More info below
 
-    TinyGPSPlus-ESP32 (0.0.l2 by Mikal Hart)
+    TinyGPSPlus-ESP32 (0.0.l2 by Mikal Hart) for ESP32
+    TinyGPSPlus (1.0.3 by Mikal Hart) for Pico
     MCP23017 (2.0.0 by Bertrand Lemasle)
     TAMC_GT911 (1.0.2 by TAMC). If you copy it from components\gt911-arduino note the folder name change
     Time (aka TimeLib 1.6.1 by Michael Margolis)
@@ -55,7 +56,8 @@ TAMC_GT911 (installs as gt911-arduino in the libraries folder) used for the capa
 Copy or install the libraries to documents/Arduino/libraries folder:
 
    You can use Arduino IDE Library Manager feature install some of these libraries, or copy them from the components folders like the rest.
-   - TinyGPSPlus-ESP32 (0.0.l2 by Mikal Hart)
+   - TinyGPSPlus-ESP32 (0.0.l2 by Mikal Hart) for ESP32
+   - TinyGPSPlus (1.0.3 by Mikal Hart) for Pico
    - MCP23017 (2.0.0 by Bertrand Lemasle)
    - TAMC_GT911 (1.0.2 by TAMC). If you copy it from components\gt911-arduino note the folder name change
    - Time (1.6.1 by Michael Margolis)
@@ -68,50 +70,15 @@ These libraries you need to copy from the components folder as they are not foun
    - Copy the BTKeyboard\src files up one level to \BTKeyboard folder.  You can delete src or not.
    - Copy components\TFT_eSPI folder to Arduino libraries folder TFT_eSPI
    - Copy components\TFT_e_SPI_Custom_Config files (not the folder) into libraries\TFT_eSPI\User_Setups folder
-   - Modify libraries\TFT_eSPI\User_Setup_Select.h file to use new paths to your User_Setups\Userxxx.h files.  For example, change the #include lines for each display type to look like this:  
-
-    #include <User_Setups\User_Setup_IdeaSpark_170x320.h>.  
-
-The text below shows what the final result looks like.
-
-`
-    ///////////////////////////////////////////////////////
-    //   User configuration selection lines are below    //
-    ///////////////////////////////////////////////////////
-
-    // Only ONE line below should be uncommented to define your setup.  Add extra lines and files as needed.
-    
-    #include "keyer_features_and_options_esp32_dev.h"
-
-    // for K7MDL version on ESP32-WROOM32 using esp-idf, tested on pins 21/22 i2c pins and a 4x20 display
-    #if (DISPLAY_TYPE == TFT_1_9_IDEASPARK_LCD || CONFIG_DISPLAY_TYPE == TFT_1_9_IDEASPARK_LCD)
-       //#define FEATURE_IDEASPARK_LCD                   // K7MDL version on ESP32-WROOM with onboard 1.9" 320x170 color LCD graphics display, uses SPI bus  
-       #include <User_Setups/User_Setup_IdeaSpark_170x320.h>
-    #elif (DISPLAY_TYPE == TFT_3_2_DIYMALLS_LCD || CONFIG_DISPLAY_TYPE == TFT_3_2_DIYMALLS_LCD)
-       //#define FEATURE_TFT7789_3_2inch_240x320_LCD     // K7MDL version on ESP32-WROOM with onboard 3.2" DIYMalls ST7789 240x320 color LCD graphics     display, uses SPI bus     
-       #include <User_Setups/User_Setup_DIYMalls_240x320.h>
-    #elif (DISPLAY_TYPE == M5STACK_CORE2_LCD || CONFIG_DISPLAY_TYPE == M5STACK_CORE2_LCD)
-       //#define FEATURE_M5STACK_CORE2     // K7MDL version on ESP32-WROOM with onboard 3.2" DIYMalls ST7789 240x320 color LCD graphics display, uses SPI bus     
-       #include <User_Setups/User_Setup_M5Stack_Core2.h>
-    #elif (DISPLAY_TYPE == TFT_HOSYOND_320x480_LCD || CONFIG_DISPLAY_TYPE == TFT_HOSYOND_320x480_LCD)
-       //#define FEATURE_TFT_HOSYOND_320x480_LCD     // K7MDL version on ESP32-WROOM with onboard 3.2" DIYMalls ST7789 240x320 color LCD graphics display,         uses SPI bus     
-      #include <User_Setups/User_Setup_Hosyond_320x480.h>
-    #elif (DISPLAY_TYPE == TFT_320x480_CAP_LCD || CONFIG_DISPLAY_TYPE == TFT_320x480_CAP_LCD)
-       //#define FEATURE_TFT_320x480_CAP_LCD     
-       #include <User_Setups/User_Setup_ST7796_320x480_Cap.h>
-    #else
-      #include <User_Setup.h>           // Default setup is root library folder
-    #endif
-
-
+   
 3. Open Arduino IDE
 
 4. In File->Preferences->Settings edit the 'Additional boards manger URLs:' field to add these to what may already exist.  A comma separates each URL.
-
+````
     https://dl.espressif.com/dl/package_esp32_index.json
     https://espressif.github.io/arduino-esp32/package_esp32_index.json
     https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
-
+````
 5. Install esp32 by Espressif System board package.  I am using 3.3.6.
 
 6. In the Arduino IDE Tools menu I use these settings for all boards.  The 1.9" is actually a 16MB board, the rest are 4MB.  Note the partition Type is set to 'Huge APP'.
