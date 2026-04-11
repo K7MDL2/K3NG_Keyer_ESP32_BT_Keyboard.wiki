@@ -56,7 +56,7 @@ TAMC_GT911 (installs as gt911-arduino in the libraries folder) used for the capa
 Copy or install the libraries to documents/Arduino/libraries folder:
 
    You can use Arduino IDE Library Manager feature install some of these libraries, or copy them from the components folders like the rest.
-   - TinyGPSPlus-ESP32 (0.0.l2 by Mikal Hart) for ESP32
+   - TinyGPSPlus-ESP32 (0.0.2 by Mikal Hart) for ESP32
    - TinyGPSPlus (1.0.3 by Mikal Hart) for Pico
    - MCP23017 (2.0.0 by Bertrand Lemasle)
    - TAMC_GT911 (1.0.2 by TAMC). If you copy it from components\gt911-arduino note the folder name change
