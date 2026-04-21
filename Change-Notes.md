@@ -7,6 +7,13 @@
 
 ____________________________________________
 
+April 20, 2026
+* Removed several compiler warnings for required but unused variables.
+* Added the font (fixed or GFXFF type) to all drawstring() and button inits to help address a font size corruption issue found when compiling in Arduino IDE in LINUX.
+* Added #define LCD_ROTATION x to keyer features and options file for each TFT type display.  x is 0-3, 3 is typical.  If you have touch and you choose to rotate the display then you must also update TOUCH_BITS vale in keyer pin settings.h file to match.
+* Improve TFT_eSPI display config selection to work under Arduino IDE for ESP32 and Pico.
+* A newer version of the Hoysond 3.5in display has the touch flipped vertically.  Can change set bit 2 in the value of TOUCHBITS to invert the Y axis to correct it and have it match the drawn screen layout.
+
 Mar 19, 2026
 * Pico: Better BT keyboard connect/lost status on screen.
 * Pico: Added SCAN_ONCE for Pico.  ESP32 already has it.
