@@ -69,7 +69,7 @@ https://www.amazon.com/Hosyond-320x480-Dual-core-Display-Arduino/dp/B0D93MBWC2
 
 This is a 3.5" ST7796 display with GT911 capacitive touchscreen from multiple vendors.  It has fewer IO pins then the 3.5" Hoysond above, and same as the 3.2".  At 320x480px, it can run a scaled-up status bar and more characters per line in the CW scrolling area then the 320-240 models.  You can use a MCP23017 port expander with this (untested). The RGB LED is on the front.
 
-https://www.amazon.com/DIYmalls-ESP-WROOM-32-Capacitive-ESP32-3248S035_C-Development
+https://www.amazon.com/DIYmalls-ESP-WROOM-32-Capacitive-ESP32-3248S035_C-Development/dp/B0C4KSKW96
 
 <img width="700" height="598" alt="image" src="https://github.com/user-attachments/assets/ef2ce994-12d1-43c2-be43-208f3e333225" />
 
