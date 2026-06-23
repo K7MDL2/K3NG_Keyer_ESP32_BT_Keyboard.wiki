@@ -27,10 +27,15 @@ Here is where blockdev is added.  Comment it in or out as needed.  The compiler 
      .grow_on_mount = true
     };
 
-For esp-idf V6 you need to change the CmakeLists.txt file in one of the managed components provided by Espressif. In the file K3NG_Keyer_ESP32_BT_Keyboard\managed_components\panigrah__esp32-idf-hd44780\CmakeLists.txt update the REQUIRES line with this.  It seems to work fine with V5.5.4 also.  All the CmakeLists txt files used have the similar update.
+For esp-idf V6 you need to change some CmakeLists.txt files in some of the Espressif provided managed components. 
+
+In the file K3NG_Keyer_ESP32_BT_Keyboard\managed_components\panigrah__esp32-idf-hd44780\CmakeLists.txt update the REQUIRES line with this.
 
     REQUIRES driver  esp_driver_i2c esp_driver_gpio esp_driver_spi  
 
+For K3NG_Keyer_ESP32_BT_Keyboard-main/managed_components/espressif__spi_bus/spi_bus.c, make a similar update.
+
+    REQUIRES driver esp_driver_gpio esp_driver_spi
 
 * Pico2W (Arduino IDE v2.3.10) and esp32 (esp-idf v5.5.4 or v6.0.) both still work the same as before, including the BLE an BT classic quirks between them.
 * The branch TEESNY_MIDI_Dev is work in progress to enable MIDI keyer message primarily for use with SDR apps.  It works for CW paddles and can be easily expanded to handle encoders and switches to act as a control pod.  The TFT display used for now is RA8875 (4.3") or RA8876 (7") - I am using my Teensy SDR chassis to test/dev with.  The TFT library is made to use as many of the existing TFT_eSPI functions as possible through macros or wrapper functions. There is a lot of work to do to make this usable.  I did have MIDI working on the ESP32 and Pico but you lose the serial port due to USB hardware limitation, only 1 can exist.  For ESP32, need to move to a CPU with native USB like the ESP32-S3. That has its own problems like no BT classic support and whole different BT library.  If no BT keyboard is desired, then can use existing CPUs.  One thought is to use a Teensy4 as just the MIDI engine and USB bridge, connected to ESP32 tx_key_lines and PTT_lines, primary serial (USB data from IO pins), and secondary hardware serial ports where the Teensy will just bridge the 2 serials through to the USB.  The other IO line are translated to MIDI and out the USB for SDR apps.  The original IO lines can still be brought out via a buffer. This is a very low dev effort at the cost of adding a 2nd CPU.  The Teensy4 was chosen because it supports multiple serial, audio, MIDI channels over the USB and I know how to customize those channels from my Teensy4 SDR project, which uses the same RA887x displays (I borrowed my SDR code).
