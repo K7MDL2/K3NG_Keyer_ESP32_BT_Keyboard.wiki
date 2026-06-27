@@ -8,7 +8,8 @@
 ____________________________________________
 
 June 27, 2026
-* PICO: GPS_TX_PIN setting in keyer_pin_setting.h can now to set to '-1' to free up that GPIO pin for other purposes.  This requites arduino-pico library v5.6.1 or newer.
+* Hand merged SP5DNA Ultimatic Keyer bug fixes from main K3NG repo.   
+* PICO: GPS_TX_PIN setting in keyer_pin_setting.h can now to set to '-1' to free up that GPIO pin for other purposes.  This requites arduino-pico library v5.6.1 or newer.  Pico precompiled image file updated to include this and the Ultimatic bug fixes above.
 
 June 19, 2026
 * FEATURE_BUTTONS and FEATURE_COMMAND_MODE now work.  Be sure to assign a valid ADC pin and pull it to 3.3VDC to prevent false command mode switching.  Default is set to 1 button but can be many more.   These are off by default.  Intent is to add a long press to an existing button to enter/leave command mode and not require any hardware buttons.  The TFT status row already has an icon for command/normal mode. There is also a unique beep sequence when changing modes.
