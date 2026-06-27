@@ -7,6 +7,9 @@
 
 ____________________________________________
 
+June 27, 2026
+* PICO: GPS_TX_PIN setting in keyer_pin_setting.h can now to set to '-1' to free up that GPIO pin for other purposes.  This requites arduino-pico library v5.6.1 or newer.
+
 June 19, 2026
 * FEATURE_BUTTONS and FEATURE_COMMAND_MODE now work.  Be sure to assign a valid ADC pin and pull it to 3.3VDC to prevent false command mode switching.  Default is set to 1 button but can be many more.   These are off by default.  Intent is to add a long press to an existing button to enter/leave command mode and not require any hardware buttons.  The TFT status row already has an icon for command/normal mode. There is also a unique beep sequence when changing modes.
 * Several changes to compile under esp-idf v6.0.1.  New toolchain enforces several new rules, some deprecated items have been fixed.  One is on the Timelib, another in TinyGPS (all in components folder).  When updating and you are using Arduino with esp-idf, be sure to update your arduino/libraries libs to match the version in the components folder which have the few updates.  TFT_eSPI had a few small changes as well.  See the Building with Arduino Wiki if you have forgot about these.
