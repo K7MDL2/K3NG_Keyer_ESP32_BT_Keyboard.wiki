@@ -5,15 +5,18 @@
 > 
 >https://github.com/K7MDL2/K3NG_Keyer_ESP32_BT_Keyboard/wiki
 
+> [!NOTE]
+> As of Aug 3, 2026, PICO with BT Classic (K380) keyboard: The K380 BT classic keyboard will not pair using arduino-pico board package v5.7 or higher.  This is related to an issue with external BTStack library.  Use arduino-pico 5.6.1 to retain K380 connection.  If you are using a BLE keyboard like the K380s any board package version will work.
+
 ____________________________________________
 
 August 3, 2026
+* PICO: BT Classic (K380) keyboard will not pair after arduino-pico board package update 5.7 or higher.  Related to BTStack external library issue.
 * Fixed a small delay present after every pair of dit/dahs caused by getTouch().  Skip out of checkTouch() while paddles are operating, no need for touch then.  This affected resistive touch displays.
 * Add EMA smoothing for touch reads.
 * Changed all myDelay(1) to myDelay(0). 0 results in a yield(), no delay.
 * Some minor updates related to some Feature on/off interdependencies
 * Tested against arduino-pico v6.0.0 and pico-sdk 2.3.0.
-* BT Classic (K380) keyboard will not pair after sdk/lib update.  Bug filed for arduino-pico.
 * PICO: enabled code training for Pico image as default.
 * Fixed a string build error in the code training.
 
