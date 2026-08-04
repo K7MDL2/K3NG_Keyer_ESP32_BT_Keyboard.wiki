@@ -8,7 +8,6 @@
 ____________________________________________
 
 August 3, 2026
-* Optimized tight wait loops, touch response, spin delays.  
 * Add EMA smoothing for touch reads.
 * Changed all myDelay(1) to myDelay(0). 0 relults in a yeild(), no delay.
 * Fixed a small delay present after every pair of dit/dahs caused by getTouch().  Skip out of checkTouch() while paddles are operating, no need for touch then.
