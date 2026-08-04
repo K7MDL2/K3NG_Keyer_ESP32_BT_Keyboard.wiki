@@ -15,6 +15,8 @@ August 3, 2026
 * Some minor updates related to some Feature on/off interdependencies
 * Tested against arduino-pico v6.0.0 and pico-sdk 2.3.0.
 * BT Classic (K380) keyboard will not pair after sdk/lib update.  Bug filed for arduino-pico.
+* PICO: enabled code practice for Pico image.  
+* Fixed a string build error in the code practice.
 
 July 27, 2026
 * Optimized some wait loop delays and touch response areas.
