@@ -7,6 +7,15 @@
 
 ____________________________________________
 
+August 3, 2026
+* Optimized tight wait loops, touch response, spin delays.  
+* Add EMA smoothing for touch reads.
+* Changed all myDelay(1) to myDelay(0). 0 relults in a yeild(), no delay.
+* Fixed a small delay present after every pair of dit/dahs caused by getTouch().  Skip out of checkTouch() while paddles are operating, no need for touch then.
+* Some minor updates related to some Feature on/off interdependencies
+* Tested against arduino-pico v6.0.0 and pico-sdk 2.3.0.
+* BT Classic (K380) keyboard will not pair after sdk/lib update.  Bug filed for arduino-pico.
+
 June 27, 2026
 * Hand merged SP5DNA Ultimatic Keyer bug fixes from main K3NG repo.   
 * PICO: GPS_TX_PIN setting in keyer_pin_setting.h can now to set to '-1' to free up that GPIO pin for other purposes.  This requites arduino-pico library v5.6.1 or newer.  Pico precompiled image file updated to include this and the Ultimatic bug fixes above.
