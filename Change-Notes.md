@@ -8,9 +8,9 @@
 ____________________________________________
 
 August 3, 2026
+* Fixed a small delay present after every pair of dit/dahs caused by getTouch().  Skip out of checkTouch() while paddles are operating, no need for touch then.  This affected resistive touch displays.
 * Add EMA smoothing for touch reads.
-* Changed all myDelay(1) to myDelay(0). 0 relults in a yeild(), no delay.
-* Fixed a small delay present after every pair of dit/dahs caused by getTouch().  Skip out of checkTouch() while paddles are operating, no need for touch then.
+* Changed all myDelay(1) to myDelay(0). 0 results in a yield(), no delay.
 * Some minor updates related to some Feature on/off interdependencies
 * Tested against arduino-pico v6.0.0 and pico-sdk 2.3.0.
 * BT Classic (K380) keyboard will not pair after sdk/lib update.  Bug filed for arduino-pico.
