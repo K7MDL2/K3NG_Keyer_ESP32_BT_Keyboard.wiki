@@ -10,6 +10,11 @@
 
 ____________________________________________
 
+August 4, 2026
+* Fixed mDelay(0) issue for ESP32 when connecting to BT.
+* Pico: removed a long delay in ConnectorPair.
+* Pico: Update the blue 'B' icon in status line to black and post up 'Lost Connection' message when keyboard is lost.
+
 August 3, 2026
 * PICO: BT Classic (K380) keyboard will not pair after arduino-pico board package update 5.7 or higher.  Related to BTStack external library issue.
 * Fixed a small delay present after every pair of dit/dahs caused by getTouch().  Skip out of checkTouch() while paddles are operating, no need for touch then.  This affected resistive touch displays.
