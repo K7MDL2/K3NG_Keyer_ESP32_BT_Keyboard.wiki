@@ -1,5 +1,10 @@
 You can build this project with Arduino IDE (2.3.8) and it will work on all models I tested with the following limitations:
 
+>[NOTE]
+In the Pico WM8960 Audio test branch there are many changes.  Some will affect ESP32 also. This page will be updated once that branch is merged into main branch.
+One big change that affects this page is that all libraries will be self-contained. There will no longer be a need to copy or download any Arduino libraries, everything is in the project repo or in the arduino-pico lib or esp32 managed libs.  Some of the libraries have been modified.  The project libraries have priority over local Arduino libs.
+
+
 For Pico: 
 Arduino IDE works fine.  Both BT classic and BLE keyboards work.  BLE will reconnect automatically. BT Classic requires the keyboard pairing button be pressed on connection, but no pin code is required and it is decently fast.  Hopefully this can be fixed.  The USE_BLE define set BLE or BT.  Pico can only do one or the other (today).  
 
