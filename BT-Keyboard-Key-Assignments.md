@@ -22,6 +22,7 @@ Prosign related features are not enabled now.
     CTRL-M           Set Farnsworth Speed (0 = disabled)  (requires FEATURE_FARNSWORTH - enabled)
     CTRL-N           Paddle Reverse
     CTRL-O           Toggle Sidetone On/Off  
+    CTRL-Q           Start Beacon Mode on next boot.  Requires message in Memory #1 which is repeated.
     CTRL-S           CMOS Superkeyer Timing On/Off 
     CTRL-T           Tune
     CTRL-U           Manual PTT Toggle
