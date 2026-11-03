@@ -56,5 +56,9 @@ Prosign related features are not enabled now.
     TAB              Pause Sending Immediately
     UP ARROW         Increase WPM    
     DOWN ARROW       Decrease WPM
+    MUTE             The 'consumer" key with speaker icon for volume mute (when hardware uses a codec)
+    VOL UP           The 'consumer" key with speaker icon for volume up (when hardware uses a codec)
+    VOL DOWN         The 'consumer" key with speaker icon for volume down (when hardware uses a codec)
+    
 
 
