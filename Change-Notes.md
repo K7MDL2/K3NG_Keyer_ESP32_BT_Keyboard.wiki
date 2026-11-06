@@ -1,3 +1,73 @@
+# November 6, 2026 Change Notes - Platform Cleanup, Module Extraction, and Keyboard Consolidation
+
+These notes cover commit `600b2b6` (November 5, 2026), following the previously published audio/decoder work. Prepared November 6, 2026 for copying to the GitHub change-note wiki.
+
+## User-visible fixes
+
+- Fixed the Pico WM8960 TFT status row not showing **T** during Ctrl-T tune or keyboard-sent CW. The cached T/R icon now updates before the key-down/audio display guard, while other display work remains deferred.
+- Typed Bluetooth keyboard CW now uses the same PTT hang/tail policy as paddle sending. The icon follows actual PTT state, including the hang period.
+- Serial/WinKey text and memory playback retain their automatic-send PTT timing. Mixed keyboard/serial buffer entries retain their own source information.
+
+## Supported platforms
+
+- Retained ESP32 and Pico RP2040/RP2350 architecture selection.
+- Retained Teensy 4.0/4.1 architecture scope, but firmware bring-up is still pending. Missing Teensy feature/pin/settings profiles now produce an explicit diagnostic.
+- Removed obsolete board-selection/include branches for AVR, Due/SAM, SAMD, STM32, PIC32, and older Teensy targets.
+- Preserved existing ESP32/Pico pin assignments, feature defaults, serial selection, and Pico Bluetooth flash-bank layout.
+- Documented the platform matrix and isolated build commands. ESP32 uses ESP-IDF for full supported Bluetooth keyboard operation; Pico uses Arduino-Pico.
+
+## Functional module extraction
+
+Moved low-risk, pure helpers out of the main implementation into separately compiled modules:
+
+- `keyer_diagnostics.cpp/.h`: foreground diagnostic-stage names.
+- `keyer_gps.cpp/.h`: eight-character Maidenhead conversion and GPS freshness/location-holdover checks.
+- `keyer_morse.cpp/.h`: Morse-number character lookup. The existing wrapper still handles configured options, unknown-character fallback, and optional error tones.
+
+Removed unused GPS formatting helpers (`ftoa`, `intToStr`, and `reverse`), the unused `NMEA_MAX_LENGTH` macro, and the declaration-only `ConvertToMinutes`.
+
+The Arduino sketch was already a shim; the implementation being gradually split is `main.cpp`. GPS polling, grid persistence, clock updates, decoder algorithms, and CW element timing were not redesigned. Web-server extraction remains deferred.
+
+## Bluetooth keyboard consolidation
+
+- Removed physical PS/2 and USB-host keyboard implementations, initialization/reset paths, pin settings, and obsolete configuration suggestions.
+- Preserved Bluetooth and touch-button command handling, including memory commands and numeric entry.
+- Renamed the shared dispatcher to `service_keyboard_commands` and its helpers to transport-neutral `keyboard_*` names.
+- Centralized the unchanged US, German, and French command codes in `keyer_keyboard_codes.h`, using `BT_KEY_*` names.
+- Preserved Bluetooth pairing/reconnect, queues, task/core handling, and media-key behavior.
+- Defining the removed `FEATURE_PS2_KEYBOARD` or `FEATURE_USB_KEYBOARD` options now produces an explicit build error directing users to `FEATURE_BT_KEYBOARD`.
+
+USB device CDC serial, audio input/output, MIDI, and CW-to-computer keyboard output are unaffected. USB mouse code and its library remain in place; dormant external keyboard libraries were not deleted.
+
+### Configuration compatibility
+
+- Renamed `configuration.wpm_ps2_usb_keyboard` to `configuration.wpm_keyboard` without changing field type, order, EEPROM layout, or saved values.
+- Renamed the LCD character option to `OPTION_KEYBOARD_NON_ENGLISH_CHAR_LCD_DISPLAY_SUPPORT`. The old `OPTION_PS2_NON_ENGLISH_CHAR_LCD_DISPLAY_SUPPORT` spelling remains a compatibility alias.
+- No settings reset is required.
+
+## Validation
+
+- Waveshare RP2350B Plus W firmware build passed.
+- ESP-IDF 6.1 M5Stack Core2 application build passed.
+- Platform/layout tests cover supported selectors, unsupported-target rejection, removed keyboard feature rejection, EEPROM layout checks, and all 256 diagnostic-stage values.
+- GPS tests cover 129,625 coordinates, known grid vectors, output bounds, and freshness/holdover boundaries.
+- Morse tests cover all 510 dit/dah patterns through eight elements across 16 option combinations.
+- Shared ESP32 host tests cover TFT rendering, color retention, GPIO inputs, and legacy text-LCD behavior.
+- Core2 GPIO/touch and expander host tests passed during cleanup.
+- All six targeted WM8960 audio/encoder integration variants passed after the PTT changes. New tests verify exact paddle-equivalent keyboard release thresholds across the three manual hang/tail policies, with and without WinKey support, plus mixed-source buffers and held-tune icon behavior.
+
+These are targeted regression results, not a claim that every optional feature or the full inherited test suite passed.
+
+## Hardware status and remaining checks
+
+- USB audio operation was confirmed after flashing the cleanup UF2; no audio implementation change was needed for the reported silence.
+- The tune/keyboard T/R icon fix was confirmed on hardware.
+- The subsequent paddle-style keyboard PTT hang change passed builds and host tests; hardware confirmation is still pending.
+- Teensy firmware bring-up and broader board/peripheral validation remain future work.
+
+Commit `600b2b6` is local only at the time these notes were prepared. These notes do not publish firmware, push commits, or update the wiki.
+
+
 # November 5, 2026 - Pico WM8960 receive decoder and encoder controls
 
 ## Highlights
