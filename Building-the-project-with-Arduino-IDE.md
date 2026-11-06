@@ -1,7 +1,8 @@
 You can build this project with Arduino IDE (2.3.8) and it will work on all models I tested with the following limitations:
 
 >[NOTE]
-In the Pico WM8960 Audio test branch there are many changes.  Some will affect ESP32 also. This page will be updated once that branch is merged into main branch.
+As of Nov 3, 2026, There are many changes, mostly for the Pico but apply to the ESP32 also. 
+
 One big change that affects this page is that all libraries will be self-contained. There will no longer be a need to copy or download any Arduino libraries, everything is in the project repo or in the arduino-pico lib or esp32 managed libs.  Some of the libraries have been modified.  The project libraries have priority over local Arduino libs.
 
 
@@ -19,17 +20,17 @@ You will need to copy and edit some library files, procedure is below.
 
 I use ESP-IDF for all development which gives me complete control, I can alter the source for the libraries easily which helps debugging. I also get fine grained control of debug info.  As of Jan 31, 2026, I am using Visual Studio Code with the ESP-IDF extension and ESP-IDF V5.5.2. I also use Arduino-esp32 library 3.3.6.  Under ESP-IDF the i8+, K380s and K380 keyboards all work, except the BLE keyboards (K380s and i8+) do not reconnect for some reason.  The K380 is seamless.  Under Arduino only the i8+ works as mentioned above.
 
-For Arduino IDE (2.3.8+) you load the ESP32 board package, 3.3.6 using the Arduino Board Manager as ESP32 (v3.3.6).  3.3.7 broke BT for me.
+For Arduino IDE (2.3.10+) you load the ESP32 board package, 3.3.10+ (including 4.0 beta/alhpa) using the Arduino Board Manager as ESP32 Note that 3.3.7 broke BT for me so suggest the newest when possible.
 
-The IDE v2.3.7 IDE has a problem downloading the large ESP32 package and times out.  This has been fixed in IDE 2.3.8.
+The IDE v2.3.7 IDE has a problem downloading the large ESP32 package and times out.  This has been fixed in IDE 2.3.8+.
 
 In ESP-IDF non-Espressif hosted libraries are included the 'component' folders which are included in this repo and is parallel to the 'main' folder.  
 
 Note: ESP32 compiled under ESP-IDF uses the component library.  ESP32 and PICO compiled under Arduino use the standard Arduino Documents/Arduino/libraries path.
 
-The library (aka component) TFT_eSPI is from my fork at https://github.com/K7MDL2/TFT_eSPI which has minor changes mostly around the User_Setup related files and is otherwise unchanged from the Arduino library download.
+The library (aka component) TFT_eSPI is from my fork at https://github.com/K7MDL2/TFT_eSPI which has minor changes mostly around the User_Setup related files and some small fixes.
 
-I use these external libraries.  More info below
+I use these external libraries.  More info below.  Some maybe newer than listed below.
 
     TinyGPSPlus-ESP32 (0.0.2 by Mikal Hart) for ESP32
     TinyGPSPlus (1.0.3 by Mikal Hart) for Pico
@@ -45,6 +46,7 @@ I use these external libraries.  More info below
 
 1. Clone this keyer repo to your computer.  Having already built this under ESP-IDF, I convert to Arduino doing these steps:
 
+>[NOTE]  Skip this step for Nov 2026 build and later!
 2. Install the needed libraries by copying them from this repo's 'components' folder to your Arduino\libraries folder.  You will see these external libraries (among others) reported at the end of a successful compile.  Some are only loaded when needed such as the GT911 for the 3.2" and HD44780 for the Text LCD.
 
     - Using library BTKeyboard at version 0.1 in folder: D:\Documents\Arduino\libraries\BTKeyboard
@@ -84,7 +86,7 @@ These libraries you need to copy from the components folder as they are not foun
     https://espressif.github.io/arduino-esp32/package_esp32_index.json
     https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
 ````
-5. Install esp32 by Espressif System board package.  I am using 3.3.6.
+5. Install esp32 by Espressif System board package.  I am using 4.0.0
 
 6. In the Arduino IDE Tools menu I use these settings for all boards.  The 1.9" is actually a 16MB board, the rest are 4MB.  Note the partition Type is set to 'Huge APP'.
 
